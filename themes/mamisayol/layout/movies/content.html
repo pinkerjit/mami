@@ -1,0 +1,133 @@
+<div class="pt_movie_margin">
+	<div class="pt_page_headr">
+		<h4 class="page_head"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/></svg> {{LANG movies}}</h4>
+	</div>
+
+	<div class="row">
+		<div class="col-md-4">
+			<div class="vid_move_filtr" id="filter_settings">
+				<form class="search_filter_form pt_forms" method="GET" action="{{LINK movies}}">
+					<div class="row">
+						<div class="col-md-12">
+							<div class="form-group">
+								<label for="">Search Term:</label>
+								<div class="input-group">
+									<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20.87 20.17l-5.59-5.59C16.35 13.35 17 11.75 17 10c0-3.87-3.13-7-7-7s-7 3.13-7 7 3.13 7 7 7c1.75 0 3.35-.65 4.58-1.71l5.59 5.59.7-.71zM10 16c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/></svg>
+									<input type="text" class="form-control" id="search-bar" name="keyword" placeholder="{{LANG movies_page_search}}" autocomplete="off" value="<?php echo(!empty($_GET['keyword']) ? $_GET['keyword'] : '') ?>"> 
+								</div>
+							</div>
+						</div>
+						<div class="col-md-12">
+							<div class="form-group">
+								<label for="rating">{{LANG rating}}</label>
+								<input type="number" id="rating" name="rating" class="form-control" min="1" max="10" step="0.1" placeholder="{{LANG rating}}" value="<?php echo(!empty($_GET['rating']) ? $_GET['rating'] : '') ?>">
+							</div>
+						</div>
+						<div class="col-md-12">
+							<div class="form-group">
+								<label for="release">{{LANG release}}</label>
+								<input id="release" name="release" type="number" placeholder="{{LANG release}}" class="form-control"  min="1960" max="<?php echo date('Y') ?>" value="<?php echo(!empty($_GET['release']) ? $_GET['release'] : '') ?>">
+							</div>
+						</div>
+						<div class="col-md-12">
+							<div class="form-group">
+								<label for="country">{{LANG country}}</label>
+								<select class="form-control show-tick" id="country" name="country">
+									<?php foreach ($countries_name as $key => $value) { $selected = (!empty($_GET['country']) && $_GET['country'] == $key) ? 'selected' : '';  ?>
+										<option value="<?php echo $key; ?>" <?php echo $selected?>><?php echo $value; ?></option>
+									<?php  } ?>
+								</select>
+							</div>
+						</div>
+						<div class="col-md-12">
+							<div class="form-group">
+								<label for="category_">{{LANG category}}</label>
+								<select class="form-control show-tick" id="category_" name="category_">
+									<option value="all" <?php echo !empty($_GET['category_']) && $_GET['category_'] == 'all' ? 'selected' : '' ?>>{{LANG all}}</option>
+									<?php foreach ($pt->movies_categories as $key => $category) { $selected = (!empty($_GET['category_']) && $_GET['category_'] == $key) ? 'selected' : '';  ?>
+										<option value="<?php echo $key; ?>" <?php echo $selected?>><?php echo $category; ?></option>
+									<?php  } ?>
+								</select>
+							</div>
+						</div>
+						<div class="col-md-12">
+							<div class="form-group">
+								<button id="submit" class="btn btn-main">{{LANG search}}</button>
+							</div>
+						</div>
+					</div>
+					<input type="hidden" name="page_id" value="1" id="page_id">
+					<input type="hidden" name="last_page" value="" id="last_page">
+				</form>
+			</div>
+		</div>
+
+		<div class="col-md-8">
+			<div class="subscriptions-list">
+				<div class="row author-list pt_movie_list">
+					{{VIDEOS}}
+				</div>
+				<?php if ($pt->total_pages > 1) { ?>
+				<div>
+					<hr>
+					<div class="pull-left showing_pages">
+						<?php echo "Showing $pt->page_number out of " . $pt->total_pages; ?>
+					</div>
+					<div class="pull-right">
+						<nav class="showing_nav">
+							<ul class="pagination">
+								<li>
+									<a href="javascript:void(0)" class="waves-effect" title='First Page' onclick="GoToPage(1)">
+										<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.41 16.59L13.82 12l4.59-4.59L17 6l-6 6 6 6zM6 6h2v12H6z"/></svg>
+									</a>
+								</li>
+								<?php if ($pt->page_number > 1) {  ?>
+								<li>
+									<a href="javascript:void(0)" onclick="GoToPage(<?php echo($pt->page_number - 1) ?>)" class="waves-effect" title='Previous Page'>
+										<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+									</a>
+								</li>
+								<?php  } ?>
+								<?php 
+								$nums = 0;
+								$nums_pages = ($pt->page_number > 3) ? ($pt->page_number - 3) : $pt->page_number;
+								for ($i=$nums_pages; $i <= $pt->total_pages; $i++) { 
+									if ($nums < 4) {
+									?>
+									<li class="<?php echo ($pt->page_number == $i) ? 'active' : ''; ?>"><a href="javascript:void(0)" onclick="GoToPage(<?php echo($i); ?>)" class="waves-effect"><?php echo $i ?></a></li>
+									<?php
+									}
+									$nums++;
+								}
+								?>
+								<?php if ($pt->total_pages > $pt->page_number) { ?>
+								<li>
+									<a href="javascript:void(0)" onclick="GoToPage(<?php echo ($pt->page_number + 1); ?>)" class="waves-effect" title="Next Page">
+										<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+									</a>
+								</li>
+								<?php } ?>
+								<li>
+									<a href="javascript:void(0)" onclick="GoToPage(<?php echo($pt->total_pages) ?>,1)" class="waves-effect" title='Last Page'>
+										<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M5.59 7.41L10.18 12l-4.59 4.59L7 18l6-6-6-6zM16 6h2v12h-2z"/></svg>
+									</a>
+								</li>
+							</ul>
+						</nav>
+					</div>
+				</div>
+					
+			<?php } ?>
+			</div>
+			<div class="clear"></div>
+		</div>
+	</div>
+</div>
+<br>
+<script type="text/javascript">
+function GoToPage(page_id,last_page = '') {
+	$('#page_id').val(page_id);
+	$('#last_page').val(last_page);
+	$('#submit').click();
+}
+</script>

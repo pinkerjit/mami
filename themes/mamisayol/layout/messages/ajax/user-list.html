@@ -1,0 +1,19 @@
+<li class="user-list yt-msgr-user-row <?php echo (!empty($pt->chat_id) && $pt->chat_id == '{{ID}}') ? 'active' : ''; ?>" data-id="{{ID}}" data-time="{{TTIME}}">
+    <a href="<?php echo ($pt->config->server == 'ajax') ? "{{LINK messages/{{USERNAME}}}}" : "{{LINK @{{USERNAME}}}}"?>" <?php if ($pt->config->server == 'ajax') { ?>  data-load="?link1=messages&id={{USERNAME}}"<?php } ?> data-id="{{ID}}">
+        <div class="user-avatar">
+            <img src="{{AVATAR}}" alt="user avatar">
+            <span class="yt-msgr-status-dot"></span>
+        </div>
+        <div class="yt-msgr-user-info">
+            <div class="yt-msgr-user-top">
+                <div class="user-name">{{NAME}}</div>
+                <div class="time">{{TIME}}</div>
+            </div>
+            <div class="yt-msgr-user-btm">
+                <div class="user-last-message">{{LAST_MESSAGE}}</div>
+                <div class="countunseen">{{COUNT}}</div>
+            </div>
+        </div>
+        <div class="username hidden">{{USERNAME}}</div>
+    </a>
+</li>

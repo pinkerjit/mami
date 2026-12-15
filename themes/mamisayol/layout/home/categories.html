@@ -1,0 +1,40 @@
+<div class="last_hr">
+	<div class="content pt_shadow yp_trans">
+		<div class="home-page-categories">
+			<div class="title">
+				<h4>
+					<div class="yt-sec-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z"/></svg></div> {{CATEGORY_ONE_NAME}} 
+					<span class="view_more_link">
+						<a href="<?php echo (!empty($pt->subscriptions)) ? "{{LINK subscriptions}}" : "{{LINK videos/category/{{CATEGORY_ONE_ID}}}}" ?>"
+						 data-load="<?php echo (!empty($pt->subscriptions)) ? '?link1=subscriptions' : '?link1=videos&page=category&id={{CATEGORY_ONE_ID}}' ?>">{{LANG explore_more}} <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z"></path></svg></a>
+					</span>
+				</h4>
+			</div>
+			<div class="videos">
+				<div class="yt-video-grid">
+					<?php 
+						foreach ($pt->cat_videos as $key => $video) {
+							$video = PT_GetVideoByID($video, 0, 0, 0);
+							echo PT_LoadPage('home/list', array(
+								'ID' => $video->id,
+								'TITLE' => $video->title,
+								'VIEWS' => number_format($video->views),
+								'VIEWS_NUM' => number_format($video->views),
+								'USER_DATA' => $video->owner,
+								'THUMBNAIL' => $video->thumbnail,
+								'URL' => $video->url,
+								'ajax_url' => $video->ajax_url,
+								'TIME' => $video->time_ago,
+								'DURATION' => $video->duration,
+                                'VIDEO_ID_' => PT_Slug($video->title, $video->video_id),
+						        'GIF' => $video->gif
+							));
+						}
+					?>
+				</div>
+			</div>
+		</div>
+		<div class="clear"></div>
+	</div>
+	<hr class="dark_hr">
+</div>

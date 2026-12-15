@@ -1,0 +1,384 @@
+<div class="pt_sec_nav_cats">
+	<div class="container-fluid">
+		<div class="swiper pt_sec_nav_slide_prnt">
+			<div <?php if ($pt->language_type == 'rtl') { ?>dir="rtl"<?php } ?> class="swiper-wrapper pt_sec_nav_slide">
+				<div class="swiper-slide"><a class="active" href="{{LINK }}" data-load="?link1=home">{{LANG all}}</a></div>
+				<?php foreach($pt->categories as $key => $category) {
+						if (1) { ?>
+					<div class="swiper-slide"><a class="" href="{{LINK videos/category/<?php echo $key?>}}" data-load="?link1=videos&page=category&id=<?php echo $key?>"><?php echo $category?></a></div>
+				<?php } }?>
+			</div>
+			<button class="swiper-button-next"></button>
+			<button class="swiper-button-prev"></button>
+		</div>
+	</div>
+</div>
+
+<div class="pt_feat_vid yt-hide-hero">
+	<div class="pt_feat_vid_innr">
+		<img src="{{THUMBNAIL}}">
+	</div>
+	<div class="pt_feat_vid_content">
+		<div class="container-home">
+			<div class="row">
+				<div class="col-lg-4">
+					<div class="home-page-categories">
+						<div class="title">
+							<h4><div class="yt-sec-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></div> {{LANG featured_video}}</h4>
+						</div>
+					</div>
+					<div class="pt_feat_vid_details">
+						<h1><a href="{{URL}}" data-load="?link1=watch&id={{VIDEO_ID_}}">{{TITLE}}</a></h1>
+						<p>{{TIME}}<span class="bold">·</span>{{CATEGORY}}<span class="bold">·</span>{{DURATION}}</p>
+						<a class="btn btn-main" href="{{URL}}" data-load="?link1=watch&id={{VIDEO_ID_}}"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> {{LANG vid_play}}</a>
+					</div>
+				</div>
+				<div class="col-lg-3 col-lg-offset-5">
+					<div class="video-title">
+						<input type="hidden" value="{{ID}}" id="video-id">
+						<div class="publisher-element">
+							<div class="publisher-avatar pull-left">
+								<a href="{{USER url}}" data-load="?link1=timeline&id={{USER username}}"><img src="{{USER avatar}}" alt="{{USER name}}"></a>
+							</div>
+							<div class="publisher-name">
+								<a href="{{USER url}}" data-load="?link1=timeline&id={{USER username}}">{{USER name_v}}</a>
+								<div class="publisher-subscribe-button">{{SUBSCIBE_BUTTON}}</div>
+							</div>
+							<div class="clear"></div>
+						</div>
+						<hr>
+						<div class="video-big-title">
+							<a href="{{URL}}" data-load="?link1=watch&id={{VIDEO_ID_}}">{{TITLE}}</a>
+							<p>{{DESC}}</p>
+						</div>
+						<div class="clear"></div>
+						<div class="video-big-share">
+							<span class="btn pointer" data-toggle="modal" data-target="#share_box"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M15 5.63L20.66 12 15 18.37V14h-1c-3.96 0-7.14 1-9.75 3.09 1.84-4.07 5.11-6.4 9.89-7.1l.86-.13V5.63M14 3v6C6.22 10.13 3.11 15.33 2 21c2.78-3.97 6.44-6 12-6v6l8-9-8-9z"/></svg> {{LANG share}}</span>
+							<span><a onclick="window.open('https://www.facebook.com/sharer/sharer.php?u={{URL}}', 'newwindow', 'width=700,height=550'); return false;" href="https://www.facebook.com/sharer/sharer.php?u={{URL}}"><i class="fa fa-facebook"></i></a></span>
+							<span><a onclick="window.open('https://twitter.com/intent/tweet?url={{URL}}', 'newwindow', 'width=700,height=550'); return false;" href="https://twitter.com/intent/tweet?url={{URL}}"><i class="fa fa-twitter"></i></a></span>
+							<span><a onclick="window.open('https://www.linkedin.com/shareArticle?mini=true&url={{URL}}&title={{TITLE}}', 'newwindow', 'width=700,height=550'); return false;" href="https://www.linkedin.com/shareArticle?mini=true&url={{URL}}&title={{TITLE}}"><i class="fa fa-linkedin"></i></a></span>
+							<span><a onclick="window.open('https://pinterest.com/pin/create/button/?url={{URL}}&media={{THUMBNAIL}}', 'newwindow', 'width=700,height=550'); return false;" href="https://pinterest.com/pin/create/button/?url={{URL}}&media={{THUMBNAIL}}"><i class="fa fa-pinterest"></i></a></span>
+						</div>
+					</div>
+					<span class="headtoppoint"></span>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade matdialog" id="share_box" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+	<div class="modal-dialog modal-sm" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h4 class="modal-title" id="myModalLabel">{{LANG share}}</h4>
+			</div>
+			<div class="modal-body">
+				<div class="yp_copy_link">
+					<input id="copyLinkH" readonly="" tabindex="1" type="text" value="{{CONFIG site_url}}/v/{{SHORT_ID}}">
+					<button class="btn" onclick="copyLinkfnH();"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z" /></svg></button>
+				</div>
+				<div class="share-video">
+
+					<div><a href="#" class="fa fa-facebook" onclick="OpenShareWindow('https://www.facebook.com/sharer/sharer.php?u={{ENCODED_URL}}')"></a></div>
+					<div><a href="#" class="fa fa-twitter" onclick="OpenShareWindow('https://twitter.com/intent/tweet?url={{ENCODED_URL}}')"></a></div>
+					<div><a href="#" class="fa fa-google" onclick="OpenShareWindow('https://plus.google.com/share?url={{ENCODED_URL}}')"></a></div>
+					<div><a href="#" class="fa fa-linkedin" onclick="OpenShareWindow('https://www.linkedin.com/shareArticle?mini=true&url={{ENCODED_URL}}&title={{TITLE}}')"></a></div>
+					<div><a href="#" class="fa fa-pinterest" onclick="OpenShareWindow('https://pinterest.com/pin/create/button/?url={{ENCODED_URL}}&media={{THUMBNAIL}}')"></a></div>
+					<!--<div><a href="#" class="fa fa-tumblr" onclick="OpenShareWindow('http://www.tumblr.com/share/link?url={{ENCODED_URL}}')"></a></div>-->
+					<div><a href="#" class="fa fa-reddit" onclick="OpenShareWindow('http://www.reddit.com/submit?url={{ENCODED_URL}}')"></a></div>
+					<?php if (!empty($pt->config->wowonder_domain_uri) && $pt->config->wowonder_img) {?>
+						<div><a href="#" class="share-third" onclick="OpenShareWindow('{{CONFIG wowonder_domain_uri}}/sharer?url={{ENCODED_URL}}')"><img src="{{CONFIG wowonder_img}}" alt="share to "></a></div>
+					<?php } ?>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="matbtn btn btn-default" data-dismiss="modal">{{LANG close}}</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="container-home">
+	<div class="video-player-page pt_home_top_m">
+		<div class="hide_trend">
+			<div class="content pt_shadow yp_trans">
+				<div class="home-page-categories">
+						<div class="title">
+							<h4>
+								<div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66.19-.34.05-.08.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z"/></svg></div> {{LANG trending}}
+								<span class="view_more_link"><a href="{{LINK videos/trending}}" data-load="?link1=videos&page=trending">{{LANG explore_more}} <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a></span>
+							</h4>
+						</div>
+					</div>
+					<div class="videos">
+						<div class="pt_four_videos_trend yt-video-grid">{{TRENDING_LIST}}</div>
+					</div>
+				</div>
+				<div class="clear"></div>
+			</div>
+			<hr class="dark_hr">
+		</div>
+		<?php if ($pt->config->shorts_system == 'on') { ?>
+			<div class="hide_top">
+				<div class="content pt_shadow yp_trans">
+					<div class="home-page-categories">
+						<div class="title short-title">
+							<h4>
+								<div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.77 10.32c-.77-.32-1.2-.5-1.2-.5L18 9.06c1.84-.96 2.53-3.23 1.56-5.06s-3.24-2.53-5.07-1.56L6 6.94c-1.29.68-2.07 2.04-2 3.49.07 1.42.93 2.67 2.22 3.25.03.01 1.2.5 1.2.5L6 14.93c-1.83.97-2.53 3.24-1.56 5.07.97 1.83 3.24 2.53 5.07 1.56l8.5-4.5c1.29-.68 2.06-2.04 1.99-3.49-.07-1.42-.94-2.68-2.23-3.25zM10 14.65v-5.3L15 12l-5 2.65z"/></svg></div> {{LANG shorts}}
+								<span class="view_more_link"><a href="{{LINK shorts}}" data-load="?link1=shorts&id=">{{LANG explore_more}} <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a></span>
+							</h4>
+						</div>
+						<div class="videos">
+							<div class="pt_four_videos_top yt-shorts-grid">{{SHORTS_HTML}}</div>
+						</div>
+					</div>
+					<div class="clear"></div>
+				</div>
+				<hr class="dark_hr">
+			</div>
+		<?php } ?>
+
+	<div class="hide_top">
+		<div class="content pt_shadow yp_trans">
+			<div class="home-page-categories">
+				<div class="title top-title">
+					<h4>
+						<div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg></div> {{LANG top_videos}}
+						<span class="view_more_link"><a href="{{LINK videos/top}}" data-load="?link1=videos&page=top">{{LANG explore_more}} <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a></span>
+					</h4>
+				</div>
+				<div class="videos">
+					<div class="pt_four_videos_top yt-video-grid">{{TOP_LIST}}</div>
+				</div>
+			</div>
+			<div class="clear"></div>
+		</div>
+		<hr class="dark_hr">
+	</div>
+	<?php if ($pt->config->live_video == 1 && $pt->have_live) { ?>
+	<div class="hide_top">
+		<div class="content pt_shadow yp_trans">
+			<div class="home-page-categories">
+				<div class="title">
+					<h4>
+						<div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M14 12c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zM8.48 8.45l-.71-.71C6.68 8.83 6 10.34 6 12s.68 3.17 1.77 4.26l.71-.71C7.57 14.64 7 13.39 7 12s.57-2.64 1.48-3.55zm7.75-.71l-.71.71C16.43 9.36 17 10.61 17 12s-.57 2.64-1.48 3.55l.71.71C17.32 15.17 18 13.66 18 12s-.68-3.17-1.77-4.26zM5.65 5.63l-.71-.71C3.13 6.73 2 9.24 2 12s1.13 5.27 2.94 7.08l.71-.71C4.02 16.74 3 14.49 3 12s1.02-4.74 2.65-6.37zm13.41-.71l-.71.71C19.98 7.26 21 9.51 21 12s-1.02 4.74-2.65 6.37l.71.71C20.87 17.27 22 14.76 22 12s-1.13-5.27-2.94-7.08z"/></svg></div> {{LANG live_videos}}
+						<span class="view_more_link"><a href="{{LINK videos/live}}" data-load="?link1=videos&page=live">{{LANG explore_more}} <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a></span>
+					</h4>
+				</div>
+				<div class="videos">
+					<div class="pt_four_videos_top yt-video-grid">{{LIVE_LIST}}</div>
+				</div>
+			</div>
+			<div class="clear"></div>
+		</div>
+		<hr class="dark_hr">
+	</div>
+	<?php } ?>
+	<?php if ($pt->config->show_articles == 'on') { ?>
+	<div class="hide_top">
+		<div class="content pt_shadow yp_trans">
+			<div class="home-page-categories">
+				<div class="title">
+					<h4>
+						<div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg></div> {{LANG articles}}
+						<span class="view_more_link"><a href="{{LINK articles}}" data-load="?link1=articles">{{LANG explore_more}} <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a></span>
+					</h4>
+				</div>
+				<div class="articles-content pt_homep_articls">
+					<div class="row">{{HTML_POSTS}}</div>
+				</div>
+			</div>
+			<div class="clear"></div>
+		</div>
+		<hr class="dark_hr">
+	</div>
+	<?php } ?>
+
+    {{SUBSC_HTML}}
+
+	<div class="content pt_shadow yp_trans">
+		<div class="home-page-categories">
+			<div class="title">
+				<h4>
+					<div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M10 8l6 4-6 4V8zm11-5v18H3V3h18zm-1 1H4v16h16V4z"/></svg></div> {{LANG latest_videos}}
+					<span class="view_more_link"><a href="{{LINK videos/latest}}" data-load="?link1=videos&page=latest">{{LANG explore_more}} <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a></span>
+				</h4>
+			</div>
+			<div class="videos">
+				<div class="yt-video-grid">{{LATEST_LIST}}</div>
+			</div>
+		</div>
+		<div class="clear"></div>
+	</div>
+
+	<hr class="dark_hr">
+
+    {{HOME_PAGE_VIDEOS}}
+</div>
+</div>
+
+<script>
+function copyLinkfnH() {
+  var copyText = document.getElementById("copyLinkH");
+  copyText.select();
+  document.execCommand("copy");
+};
+var swiper = new Swiper('.pt_sec_nav_slide_prnt', {
+	loop: false,
+	slidesPerView: "auto",
+
+	// Navigation arrows
+	navigation: {
+	    nextEl: '.swiper-button-next',
+	    prevEl: '.swiper-button-prev',
+	},
+});
+
+$(document).ready(function() {
+if( !$.trim( $('.pt_four_videos_trend').html() ).length ) {
+	$('.hide_trend').html("");
+	<?php if ($pt->config->shorts_system == 'on') { ?>
+		$('.short-title').addClass("white");
+	<?php } else { ?>
+		$('.top-title').addClass("white");
+	<?php } ?>
+};
+});
+
+$(document).ready(function() {
+if( !$.trim( $('.pt_four_videos_top').html() ).length ) {
+	$('.hide_top').html("");
+};
+});
+
+$(document).ready(function(){
+  $('.cus_slider').slick({
+  infinite: false,
+  slidesToShow: 5,
+  <?php if ($pt->language_type == 'rtl') { ?>rtl: true,<?php } ?>
+  slidesToScroll: 2,
+  responsive: [
+	{
+      breakpoint: 1360,
+      settings: {
+        slidesToShow: 4
+      }
+    },
+	{
+      breakpoint: 1251,
+      settings: {
+        slidesToShow: 5
+      }
+    },
+	{
+      breakpoint: 1127,
+      settings: {
+        slidesToShow: 4
+      }
+    },
+    {
+      breakpoint: 992,
+      settings: {
+        slidesToShow: 4
+      }
+    },
+	{
+      breakpoint: 910,
+      settings: {
+        slidesToShow: 3
+      }
+    },
+    {
+      breakpoint: 705,
+      settings: {
+        slidesToShow: 2
+      }
+    },
+	{
+      breakpoint: 530,
+      settings: {
+        arrows: false,
+		slidesToShow: 2,
+		waitForAnimate: false,
+      }
+    },
+    {
+      breakpoint: 485,
+      settings: {
+        arrows: false,
+		slidesToShow: 1,
+		slidesToScroll: 1,
+		waitForAnimate: false,
+      }
+    }
+  ]
+  });
+});
+
+<?php if ($pt->config->shorts_system == 'on') { ?>
+$(document).ready(function(){
+  $('.cus_story_slider').slick({
+  infinite: false,
+  slidesToShow: 6,
+  <?php if ($pt->language_type == 'rtl') { ?>rtl: true,<?php } ?>
+  slidesToScroll: 2,
+  responsive: [
+	{
+      breakpoint: 1360,
+      settings: {
+        slidesToShow: 4
+      }
+    },
+	{
+      breakpoint: 1251,
+      settings: {
+        slidesToShow: 5
+      }
+    },
+	{
+      breakpoint: 1127,
+      settings: {
+        slidesToShow: 4
+      }
+    },
+    {
+      breakpoint: 992,
+      settings: {
+        slidesToShow: 4
+      }
+    },
+	{
+      breakpoint: 910,
+      settings: {
+        slidesToShow: 3
+      }
+    },
+    {
+      breakpoint: 705,
+      settings: {
+        slidesToShow: 2
+      }
+    },
+	{
+      breakpoint: 530,
+      settings: {
+        arrows: false,
+		slidesToShow: 2,
+		waitForAnimate: false,
+      }
+    },
+    {
+      breakpoint: 485,
+      settings: {
+        arrows: false,
+		slidesToShow: 2,
+		slidesToScroll: 1,
+		waitForAnimate: false,
+      }
+    }
+  ]
+  });
+});
+<?php } ?>
+</script>

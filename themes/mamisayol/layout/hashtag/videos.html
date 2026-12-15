@@ -1,0 +1,56 @@
+<?php if (!empty($data['VIDEOS_LIST'])) { ?>
+<div class="videos-latest-list row pt_timeline_vids">
+	{{VIDEOS_LIST}}
+</div>
+<br><br>
+<?php if ($pt->total_pages > 1) { ?>
+	<div>
+		<hr>
+		<div class="pull-left showing_pages">
+			<?php echo "Showing $pt->page_number out of " . $pt->total_pages; ?>
+		</div>
+		<div class="pull-right">
+			<nav class="showing_nav">
+				<ul class="pagination">
+					<li>
+						<a href="{{LINK hashtag/{{TYPE}}?page_id=1" data-load="?link1=hashtag&id={{TYPE}}&page_id=1" class="waves-effect" title='First Page'>
+							<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.41 16.59L13.82 12l4.59-4.59L17 6l-6 6 6 6zM6 6h2v12H6z"/></svg>
+						</a>
+					</li>
+					<?php if ($pt->page_number > 1) {  ?>
+					<li>
+						<a href="{{LINK hashtag/{{TYPE}}?page_id=<?php echo($pt->page_number - 1) ?>}}" data-load="?link1=hashtag&id={{TYPE}}&page_id=<?php echo($pt->page_number - 1) ?>" class="waves-effect" title='Previous Page'>
+							<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+						</a>
+					</li>
+					<?php  } ?>
+					<?php 
+					$nums = 0;
+					$nums_pages = ($pt->page_number > 3) ? ($pt->page_number - 3) : $pt->page_number;
+					for ($i=$nums_pages; $i <= $pt->total_pages; $i++) { 
+						if ($nums < 4) {
+						?>
+						<li class="<?php echo ($pt->page_number == $i) ? 'active' : ''; ?>"><a href="{{LINK hashtag/{{TYPE}}?page_id=<?php echo($i); ?>}}" data-load="?link1=hashtag&id={{TYPE}}&page_id=<?php echo($i) ?>" class="waves-effect"><?php echo $i ?></a></li>
+						<?php
+						}
+						$nums++;
+					}
+					?>
+					<?php if ($pt->total_pages > $pt->page_number) { ?>
+					<li>
+						<a href="{{LINK hashtag/{{TYPE}}?page_id=<?php echo ($pt->page_number + 1); ?>}}" data-load="?link1=hashtag&id={{TYPE}}&page_id=<?php echo($pt->page_number + 1) ?>" class="waves-effect" title="Next Page">
+							<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+						</a>
+					</li>
+					<?php } ?>
+					<li>
+						<a href="{{LINK hashtag/{{TYPE}}?page_id=<?php echo ($pt->total_pages); ?>}}&last_page=1" data-load="?link1=hashtag&id={{TYPE}}&page_id=<?php echo($pt->total_pages) ?>&last_page=1" class="waves-effect" title='Last Page'>
+							<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M5.59 7.41L10.18 12l-4.59 4.59L7 18l6-6-6-6zM16 6h2v12h-2z"/></svg>
+						</a>
+					</li>
+				</ul>
+			</nav>
+		</div>
+	</div>
+<?php } ?>
+<?php } ?>

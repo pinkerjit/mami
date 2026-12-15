@@ -1,0 +1,309 @@
+<nav class="navbar navbar-findcond pt_header_nav">
+	<div class="left-part">
+		<?php if ($pt->page != 'login') {
+
+
+		 ?>
+			<div class="yp_slide_menu">
+				<span id="open_slide" title="<?php echo (!empty($_COOKIE['open_slide']) && $_COOKIE['open_slide'] == 'yes') ? 'Collapse' : 'Expand'; ?>" data-toggle="tooltip" data-placement="bottom" onclick="<?php if(!empty($_COOKIE['open_slide']) && $_COOKIE['open_slide'] == 'yes'){ ?>SlideEraseCookie('open_slide')<?php }else{ ?>SlideSetCookie('open_slide','yes',1);<?php } ?>">
+					<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+				</span>
+			</div>
+		<?php } ?>
+		<a class="navbar-brand logo-img" href="{{LINK }}" itemprop="url">
+			<?php if ((!empty($pt->get_video) && $pt->get_video->is_movie) || $pt->page == 'movies') { ?>
+				<img itemprop="logo" src="{{CONFIG theme_url}}/img/logo-light.png?cache=<?php echo($pt->config->logo_cache) ?>" alt="{{CONFIG title}}">
+			<?php } else { ?>
+				<img itemprop="logo" src="{{CONFIG theme_url}}/img/<?php echo ($pt->mode != 'night') ? 'logo' : 'logo-light';?>.png?cache=<?php echo($pt->config->logo_cache) ?>" alt="{{CONFIG title}}">
+			<?php } ?>
+		</a>
+	</div>
+	<form class="navbar-form search-header" role="search" action="{{LINK search}}" method="GET">
+		<div class="form-group">
+			<input type="text" class="form-control" id="search-bar" name="keyword" placeholder="{{LANG search_keyword}}" autocomplete="off" value="{{SEARCH_KEYWORD}}">
+			<button type="button" id="yt-clear-search" class="yt-clear-search hidden" title="Clear search" aria-label="Clear search" onclick="$('#search-bar').val('').focus();$(this).addClass('hidden');$('.search-dropdown').addClass('hidden').empty();"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+			<button type="submit" class="btn btn-main" title="{{LANG search}}" aria-label="{{LANG search}}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>			
+			<?php
+			if (!empty($_GET['is_channel'])) {
+			?>
+			<input type="hidden" name="is_channel" value="true">
+			<?php } ?>
+			<div class="search-dropdown hidden"></div>
+		</div>
+		<button type="button" id="yt-voice-search-btn" class="yt-voice-btn" title="Search with your voice" aria-label="Search with your voice" onclick="ytStartVoiceSearch('#search-bar', this)">
+			<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+		</button>
+	</form>
+	<ul class="nav right-part">
+		<li class="dropdown hide_upload_mobi_link">
+			<a href="javascript:void(0);" class="dropdown-toggle yt-create-pill" data-toggle="dropdown" aria-label="{{LANG create}}">
+				<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span class="hide_hdr_usr_name">{{LANG create}}</span>
+			</a>
+			<ul class="dropdown-menu pt-create-menu">
+				<?php if (IS_LOGGED) { ?>
+					<?php if (($pt->config->who_upload == 'admin' && PT_IsAdmin()) || $pt->config->who_upload == 'all') { ?>
+					<?php if ($pt->config->upload_system == 'on' && !$pt->user->suspend_upload) { ?> 
+						<li class="hide_up_imp">
+							<a href="{{LINK upload-video}}" data-load="?link1=upload-video">
+								<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13h-3v3H9v-3H6v-2h3V8h2v3h3v2zm3-7H3v12h14v-6.39l4 1.83V8.56l-4 1.83V6m1-1v3.83L22 7v8l-4-1.83V19H2V5h16z"/></svg> {{LANG upload}}
+							</a>
+						</li>
+					<?php } ?>
+					<?php } ?>
+					<?php if ($pt->config->import_system == 'on' && !$pt->user->suspend_import) { ?> 
+						<li class="hide_up_imp">
+							<a href="{{LINK import-video}}" data-load="?link1=import-video">
+								<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17 18V19H6V18H17ZM16.5 11.4L15.8 10.7L12 14.5V4H11V14.5L7.2 10.7L6.5 11.4L11.5 16.4L16.5 11.4Z"/></svg> {{LANG import}}
+							</a>
+						</li>
+					<?php } ?>
+					<?php if ($pt->config->live_video == 1 && ($pt->config->who_use_live == 'all' || ($pt->config->who_use_live == 'admin' && PT_IsAdmin()) || ($pt->config->who_use_live == 'pro' && $pt->user->is_pro > 0))) { ?>
+						<li class="hide_up_imp">
+							<a href="{{LINK live}}" data-load="?link1=live">
+								<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#ff0033"><path d="M14 12c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zM8.48 8.45l-.71-.71C6.68 8.83 6 10.34 6 12s.68 3.17 1.77 4.26l.71-.71C7.57 14.64 7 13.39 7 12s.57-2.64 1.48-3.55zm7.75-.71l-.71.71C16.43 9.36 17 10.61 17 12s-.57 2.64-1.48 3.55l.71.71C17.32 15.17 18 13.66 18 12s-.68-3.17-1.77-4.26zM5.65 5.63l-.71-.71C3.13 6.73 2 9.24 2 12s1.13 5.27 2.94 7.08l.71-.71C4.02 16.74 3 14.49 3 12s1.02-4.74 2.65-6.37zm13.41-.71l-.71.71C19.98 7.26 21 9.51 21 12s-1.02 4.74-2.65 6.37l.71.71C20.87 17.27 22 14.76 22 12s-1.13-5.27-2.94-7.08z"/></svg> {{LANG live}}
+							</a>
+						</li>
+					<?php } ?>
+					<?php if ($pt->config->shorts_system == 'on') { ?>
+						<li class="divider"></li>
+						<li class="hide_up_imp">
+							<a href="{{LINK upload-video}}?type=shorts" data-load="?link1=upload-video&type=shorts">
+								<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.77 10.32c-.77-.32-1.2-.5-1.2-.5L18 9.06c1.84-.96 2.53-3.23 1.56-5.06s-3.24-2.53-5.07-1.56L6 6.94c-1.29.68-2.07 2.04-2 3.49.07 1.42.93 2.67 2.22 3.25.03.01 1.2.5 1.2.5L6 14.93c-1.83.97-2.53 3.24-1.56 5.07.97 1.83 3.24 2.53 5.07 1.56l8.5-4.5c1.29-.68 2.06-2.04 1.99-3.49-.07-1.42-.94-2.68-2.23-3.25zm-.23 5.86l-8.5 4.5c-1.34.71-3.01.2-3.72-1.14-.71-1.34-.2-3.01 1.14-3.72l2.04-1.08v-1.21l-.69-.28-1.11-.46c-.99-.41-1.65-1.35-1.7-2.41-.05-1.06.52-2.06 1.46-2.56l8.5-4.5c1.34-.71 3.01-.2 3.72 1.14.71 1.34.2 3.01-1.14 3.72L15.5 9.26v1.21l1.8.74c.99.41 1.65 1.35 1.7 2.41.05 1.06-.52 2.06-1.46 2.56zM10 15l5-3-5-3v6z"/></svg> {{LANG shorts}}
+							</a>
+						</li>
+					<?php } ?>
+					<?php if ($pt->config->article_system == 'on' && $pt->config->all_create_articles == 'on') { ?>
+						<li class="hide_up_imp">
+							<a href="{{LINK create_article}}" data-load="?link1=create_article">
+								<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg> {{LANG create_article}}
+							</a>
+						</li>
+					<?php } ?>
+				<?php } else { ?>
+					<?php if ($pt->config->upload_system == 'on') { ?> 
+						<li class="hide_up_imp">
+							<a href="{{LINK upload-video}}" data-load="?link1=upload-video">
+								<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13h-3v3H9v-3H6v-2h3V8h2v3h3v2zm3-7H3v12h14v-6.39l4 1.83V8.56l-4 1.83V6m1-1v3.83L22 7v8l-4-1.83V19H2V5h16z"/></svg> {{LANG upload}}
+							</a>
+						</li>
+					<?php } ?>
+					<?php if ($pt->config->import_system == 'on') { ?> 
+						<li class="hide_up_imp">
+							<a href="{{LINK import-video}}" data-load="?link1=import-video">
+								<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17 18V19H6V18H17ZM16.5 11.4L15.8 10.7L12 14.5V4H11V14.5L7.2 10.7L6.5 11.4L11.5 16.4L16.5 11.4Z"/></svg> {{LANG import}}
+							</a>
+						</li>
+					<?php } ?>
+					<?php if ($pt->config->shorts_system == 'on') { ?> 
+						<li class="divider"></li>
+						<li class="hide_up_imp">
+							<a href="{{LINK upload-video}}?type=shorts" data-load="?link1=upload-video&type=shorts">
+								<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.77 10.32c-.77-.32-1.2-.5-1.2-.5L18 9.06c1.84-.96 2.53-3.23 1.56-5.06s-3.24-2.53-5.07-1.56L6 6.94c-1.29.68-2.07 2.04-2 3.49.07 1.42.93 2.67 2.22 3.25.03.01 1.2.5 1.2.5L6 14.93c-1.83.97-2.53 3.24-1.56 5.07.97 1.83 3.24 2.53 5.07 1.56l8.5-4.5c1.29-.68 2.06-2.04 1.99-3.49-.07-1.42-.94-2.68-2.23-3.25zm-.23 5.86l-8.5 4.5c-1.34.71-3.01.2-3.72-1.14-.71-1.34-.2-3.01 1.14-3.72l2.04-1.08v-1.21l-.69-.28-1.11-.46c-.99-.41-1.65-1.35-1.7-2.41-.05-1.06.52-2.06 1.46-2.56l8.5-4.5c1.34-.71 3.01-.2 3.72 1.14.71 1.34.2 3.01-1.14 3.72L15.5 9.26v1.21l1.8.74c.99.41 1.65 1.35 1.7 2.41.05 1.06-.52 2.06-1.46 2.56zM10 15l5-3-5-3v6z"/></svg> {{LANG shorts}}
+							</a>
+						</li>
+					<?php } ?>
+				<?php } ?>
+			</ul>
+		</li>
+			
+		<li class="show-in-mobile top-header">
+			<a href="#" class="search-icon" title="{{LANG search}}" aria-label="{{LANG search}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></a>
+		</li>
+		<?php if (IS_LOGGED): ?>
+		<li class="hide-from-mobile top-header">
+			 <a href="{{LINK messages}}" data-load="?link1=messages" title="{{LANG messages}}" aria-label="{{LANG messages}}">
+				<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+				<span id="new-messages"></span>
+			</a>
+		</li>
+		<li class="hide-from-mobile dropdown top-header">
+			<a href="javascript:void(0);" id="get-notifications" class="dropdown-toggle" data-toggle="dropdown" title="{{LANG notifications}}" aria-label="{{LANG notifications}}">
+				<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+				<span id="new-notifications"></span>
+			</a>
+			<ul class="dropdown-menu notfi-dropdown" id="notifications">
+				<li>
+					<h5 style="display:flex;align-items:center;justify-content:space-between;">
+						<span><b id="all-notifications"></b> {{LANG notifications}}</span>
+						<a href="{{LINK settings/general}}" data-load="?link1=settings&page=general" title="{{LANG settings}}" style="padding:4px;display:inline-flex;"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97 0-.33-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1 0 .33.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.66z"/></svg></a>
+						<div class="pt_noti_progress hidden"><div class="indeterminate"></div></div>
+					</h5>
+				</li>
+				<li>
+					<ul id="notifications-list"></ul>
+				</li>
+			</ul>
+		</li>
+		<?php endif; ?>
+		{{SIDE_HEADER}}
+	</ul>
+</nav>
+
+<nav class="navbar navbar-findcond navbar-fixed-top hidden search-bar">
+    <div class="container-fluid">
+		<form class="search-header-mobile" role="search" action="{{LINK search}}" method="GET">
+			<div class="form-group">
+				<button type="button" class="yt-mob-search-back" onclick="ytCloseMobileSearch(event)" aria-label="Close search">
+					<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+				</button>
+				<input type="text" class="form-control" id="search-bar-mobile" name="keyword" placeholder="{{LANG search_keyword}}" autocomplete="off" value="{{SEARCH_KEYWORD}}">
+				<button type="submit" class="yt-mob-search-submit" aria-label="{{LANG search}}">
+					<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+				</button>
+			</div>
+			<div class="search-dropdown hidden"></div>
+		</form>
+	</div>
+</nav>
+
+<?php if (IS_LOGGED): ?>
+<script>
+	jQuery(document).ready(function($) {
+		pt_get_notifications({type:'new'});
+		UpdateInfo();
+		
+		$("#get-notifications").click(function(event) {
+			if ($('#notifications').css('display') == 'none') {
+				var notfi_cont = $("ul.notfi-dropdown");
+				
+				if ($("span#new-notifications").html() != '') {
+					$(this).find('span#new-notifications').empty();
+				}
+
+				pt_get_notifications({sa:1});
+			}
+		});
+
+		setInterval(function(){
+			pt_get_notifications({type:'new'});
+		}, 6000);
+	});
+	function UpdateInfo() {
+		$.post('{{LINK aj/user/update_info}}?hash=' + $('.main_session').val(), function(data, textStatus, xhr) {});
+	}
+
+	function pt_get_notifications(args){
+		if (!args) {
+			args = {};
+		}
+		var notfi_cont = $("ul.notfi-dropdown");
+		var notfi_set  = $("ul#notifications");
+		
+		defparams = {
+			type: false,
+			sa:false
+		}
+
+		options = Object.assign(defparams,args);
+		data    = {'hash':$('.main_session').val()};
+
+		if (options['type']) {
+			data['t'] = options['type'];
+		}
+
+		if (options['sa']) {
+			data['sa'] = options['sa'];
+			notfi_set.find('.pt_noti_progress').removeClass('hidden');
+		}
+
+		$.ajax({
+			url: '{{LINK aj/get_notifications}}',
+			type: 'GET',
+			dataType: 'json',
+			data:data
+		})
+		.done(function(data) {
+			if (data.status == 200) {
+				if (data.new) {
+					$("span#new-notifications").html($('<b>',{
+						text:data.new
+					}));
+				}
+				else{
+					notfi_set.find('b').text(data.len);
+					notfi_set.find('ul').html(data.html);
+				}			
+			}
+			else if(data.status == 304 && options['sa']){
+				notfi_set.find('b').text(0);
+				notfi_set.find('ul').html($("<li>",{
+					class:'no-notifications',
+					text: "{{LANG no_notifications}}"
+				}));
+			}
+			
+			if (data.count_messages > 0) {
+				$('#new-messages').html('<b>' + data.count_messages + '</b>');
+			} else {
+				$('#new-messages').html('');
+			}
+
+			if (options['sa']) {notfi_set.find('.pt_noti_progress').addClass('hidden');}
+			
+		})
+		.fail(function() {
+			console.log("error");
+		});
+	}
+</script>
+<?php endif ?>
+
+<script>
+function ytCloseMobileSearch(event) {
+	if (event) {
+		event.preventDefault();
+		event.stopPropagation();
+	}
+	$('.search-bar').removeClass('yt-search-open').addClass('hidden');
+	$('#search-bar-mobile').blur();
+}
+$(document).on('click', '.yt-mob-search-back', ytCloseMobileSearch);
+$('.search-icon').on('click', function(event) {
+	event.preventDefault();
+	var $bar = $('.search-bar');
+	var willOpen = $bar.hasClass('hidden');
+	if (willOpen) {
+		$bar.removeClass('hidden').addClass('yt-search-open');
+		setTimeout(function() { $('#search-bar-mobile').focus(); }, 60);
+	} else {
+		ytCloseMobileSearch();
+	}
+});
+
+$('#open_slide').on('click', function(event) {
+	event.preventDefault();
+	if (typeof ytToggleSideNav === 'function') {
+		ytToggleSideNav();
+	} else if ($(window).width() <= 599 || $('html').hasClass('yt-mobile-view')) {
+		$('body').toggleClass('mobi_side_open');
+	} else {
+		$('body').toggleClass('side_open');
+	}
+});
+
+$('#search-bar').keyup(function(event) {
+	var search_value = $(this).val();
+	var search_dropdown = $('.search-dropdown');
+	if (search_value == '') {
+		$('#search-bar').trigger('ytShowRecent');
+		return false;
+	} else {
+		search_dropdown.removeClass('hidden');
+	}
+    $.post('{{LINK aj/search}}', {search_value: search_value}, function(data, textStatus, xhr) {
+    	if (data.status == 200) {
+    		search_dropdown.html(data.html);
+    	} else {
+	       search_dropdown.addClass('hidden');
+		   search_dropdown.empty();
+		   return false;
+    	}
+    });
+});
+
+jQuery(document).click(function(event){
+    if (!(jQuery(event.target).closest(".search-header").length)) {
+        jQuery('.search-dropdown').addClass('hidden');
+    }
+});
+</script>

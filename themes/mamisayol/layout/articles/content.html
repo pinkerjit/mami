@@ -1,0 +1,83 @@
+<div class="pt_page_headr">
+	<h4 class="page_head"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg> {{LANG recent_articles}}</h4>
+	<?php if ($pt->config->all_create_articles == 'on') { ?>
+		<a href="{{LINK create_article}}" class="btn btn-main" data-load="?link1=create_article">{{LANG create_article}} </a>
+	<?php } ?>
+</div>
+
+<div class="row">
+	<div class="col-md-8">
+		<div class="articles-content">
+			<div class="row subscriptions-list author-list articles-container">
+				{{POSTS}}
+			</div>
+			<?php if ($pt->posts_count > 0) { ?>
+				<div class="watch-video-show-more desc" data-type="articles" onclick="PT_LoadPost('{{CATEGORY}}',this);">
+				 {{LANG show_more}}
+				</div>
+			<?php } ?>
+		</div>
+	</div>
+	<div class="col-md-4">
+		<div class="article-categories">
+			<div class="content width-100">
+				<form class="form search-articles-form" method="post" action="">
+					<div class="form-group">
+						<input type="text" class="form-control" placeholder="{{LANG search_articles}}" name="q">
+						<button class="btn btn-main" type="submit">
+							<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.87 20.17l-5.59-5.59C16.35 13.35 17 11.75 17 10c0-3.87-3.13-7-7-7s-7 3.13-7 7 3.13 7 7 7c1.75 0 3.35-.65 4.58-1.71l5.59 5.59.7-.71zM10 16c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/></svg>
+						</button>
+					</div>
+				</form>
+			</div>
+			<div class="pt_page_headr">
+				<h4 class="page_head">{{LANG categories}}</h4>
+			</div>
+			<div class="pt_categories">
+				<ul>
+					<?php foreach ($pt->categories as $cat_id => $category): ?>
+						<?php if ($pt->category == $cat_id): ?>
+							<li class="active">
+								<a href="<?php echo PT_Link("articles/category/$cat_id") ?>"  data-load="?link1=articles&category_id=<?php echo($cat_id) ?>">
+									<span><?php echo $category; ?></span>
+								</a>
+							</li>
+						<?php else: ?>
+							<li>
+								<a href="<?php echo PT_Link("articles/category/$cat_id") ?>" data-load="?link1=articles&category_id=<?php echo($cat_id) ?>">
+									<span><?php echo $category; ?></span>
+								</a>
+							</li>
+						<?php endif; ?>
+					<?php endforeach; ?>
+				</ul>
+				<div class="clear"></div>
+			</div>
+			<div class="ads-placment">{{WATCH_SIDEBAR_AD}}</div>
+			<br>
+			<div class="pt_page_headr">
+				<h4 class="page_head">{{LANG most_popular}}</h4>
+			</div>
+			<div>
+				{{POPULAR_POSTS}}
+				<div class="clear"></div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+   jQuery(document).ready(function($) {
+      $('.search-articles-form').submit(function(event) {
+         var query = $(this).find('input').val();
+         if (!query){
+            $(this).find('input').addClass('danger-field-border');
+            return false;
+         }
+         else if(query.length > 50){
+            $(this).find('input').addClass('danger-field-border');
+            return false;
+         }
+      });
+   });
+</script>

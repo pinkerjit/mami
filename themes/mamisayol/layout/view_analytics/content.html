@@ -1,0 +1,232 @@
+<script src="{{CONFIG theme_url}}/js/highcharts/highcharts.js"></script>
+<div class="row yt-studio-wrap">
+	<div class="col-md-3">
+		<div class="settings-sidebar">
+			<ul class="list-group">
+				<li class="list-group-item">
+					<a href="{{LINK dashboard}}" data-load="?link1=dashboard"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg> {{LANG dashboard}}</a>
+				</li>
+				<li class="list-group-item <?php if (empty($_GET['videos_type']) || $_GET['videos_type'] != 'movies') { echo 'active'; } ?>">
+					<a href="{{LINK video_studio}}" data-load="?link1=video_studio"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M10 8l6 4-6 4V8zm11-5v18H3V3h18zm-1 1H4v16h16V4z"/></svg> {{LANG videos}}</a>
+				</li>
+				<li class="list-group-item">
+					<a href="{{LINK comments}}" data-load="?link1=comments"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/></svg> {{LANG comments}}</a>
+				</li>
+				<?php if ($pt->config->usr_v_mon == 'on' || $pt->config->sell_videos_system == 'on' || $pt->config->payed_subscribers == 'on') { ?>
+					<li class="list-group-item">
+						<a href="{{LINK transactions}}" data-load="?link1=transactions"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg> {{LANG earnings}}</a>
+					</li>
+				<?php } ?>
+                <?php if ($pt->config->movies_videos == 'on' && PT_IsAdmin()) { ?>
+					<li class="list-group-item <?php if (!empty($_GET['videos_type']) && $_GET['videos_type'] == 'movies') { echo 'active'; } ?> ">
+						<a href="{{LINK video_studio?videos_type=movies}}" data-load="?link1=video_studio&videos_type=movies"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/></svg> {{LANG movies}}</a>
+					</li>
+                <?php } ?>
+			</ul>
+		</div>
+	</div>
+	<div class="col-md-9">
+		<div class="user-setting-panel pt_shadow">
+			<div class="yp_sett_header yt-analytics-hdr">
+				<h4><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3v18h18v-2H5V3H3zm16 5l-5 5-4-4-4 4 1.41 1.41L10 11.83l4 4 6.41-6.41L19 8z"/></svg> {{LANG video_analytics}}</h4>
+				<select id="type" name="type" class="form-control yt-analytics-select">
+					<option value="today" <?php echo ($pt->cat_type == 'today') ? 'selected': '';?>>{{LANG today}}</option>
+					<option value="this_week" <?php echo ($pt->cat_type == 'this_week') ? 'selected': '';?>>{{LANG this_week}}</option>
+					<option value="this_month" <?php echo ($pt->cat_type == 'this_month') ? 'selected': '';?>>{{LANG this_month}}</option>
+					<option value="this_year" <?php echo ($pt->cat_type == 'this_year') ? 'selected': '';?>>{{LANG this_year}}</option>
+				</select>
+			</div>
+			<div class="yt-analytics-video-card">
+				<div class="video-wrapper side-barlist-wrapper vid_analts_info" data-litsitem-id="{{ID}}" data-video-id="{{VID_ID}}" title="{{TITLE}}"> 
+					<div class="video-thumb pull-left">  
+						<a href="{{URL}}" data-load="?link1=watch&id={{VIDEO_ID_}}">
+							<img src="{{THUMBNAIL}}" alt="{{TITLE}}">
+							<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+						</a>
+					</div>
+					<div class="video-title">
+						<a href="{{URL}}" data-load="?link1=watch&id={{VIDEO_ID_}}">{{TITLE}}</a>
+					</div>
+					<div class="clear"></div>
+				</div>
+			</div>
+			<div class="form-group">
+				<div class="row pt_vid_stud_row">
+					<div class="col-md-3 col-sm-6">
+						<div class="vid_analts_stat yt-studio-stat-card">
+							<div><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M18.77,11h-4.23l1.52-4.94C16.38,5.03,15.54,4,14.38,4c-0.58,0-1.14,0.24-1.52,0.65L7,11H3v10h4h1h9.43 c1.06,0,1.98-0.67,2.19-1.61l1.34-6C21.23,12.15,20.18,11,18.77,11z M7,20H4v-8h3V20z M19.98,13.17l-1.34,6 C18.54,19.65,18.03,20,17.43,20H8v-8.61l5.6-6.06C13.79,5.12,14.08,5,14.38,5c0.26,0,0.5,0.11,0.63,0.3 c0.07,0.1,0.15,0.26,0.09,0.47l-1.52,4.94L13.18,12h1.35h4.23c0.41,0,0.8,0.17,1.03,0.46C19.92,12.61,20.05,12.86,19.98,13.17z"/></svg> <h2>{{LANG total_likes}}</h2></div>
+							<p>{{LIKES}}</p>
+						</div>
+					</div>
+					<div class="col-md-3 col-sm-6">
+						<div class="vid_analts_stat yt-studio-stat-card">
+							<div><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17,4h-1H6.57C5.5,4,4.59,4.67,4.38,5.61l-1.34,6C2.77,12.85,3.82,14,5.23,14h4.23l-1.52,4.94C7.62,19.97,8.46,21,9.62,21 c0.58,0,1.14-0.24,1.52-0.65L17,14h4V4H17z M10.4,19.67C10.21,19.88,9.92,20,9.62,20c-0.26,0-0.5-0.11-0.63-0.3 c-0.07-0.1-0.15-0.26-0.09-0.47l1.52-4.94l0.4-1.29H9.46H5.23c-0.41,0-0.8-0.17-1.03-0.46c-0.12-0.15-0.25-0.4-0.18-0.72l1.34-6 C5.46,5.35,5.97,5,6.57,5H16v8.61L10.4,19.67z M20,13h-3V5h3V13z"/></svg> <h2>{{LANG total_dislikes}}</h2></div>
+							<p>{{DISLIKES}}</p>
+						</div>
+					</div>
+					<div class="col-md-3 col-sm-6">
+						<div class="vid_analts_stat yt-studio-stat-card">
+							<div><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg> <h2>{{LANG total_views}}</h2></div>
+							<p>{{VIEWS}}</p>
+						</div>
+					</div>
+					<div class="col-md-3 col-sm-6">
+						<div class="vid_analts_stat yt-studio-stat-card">
+							<div><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/></svg> <h2>{{LANG total_comments}}</h2></div>
+							<p>{{COMMENTS}}</p>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div id="chart-container"></div>
+		</div>
+	</div>
+</div>
+<br>
+
+<script>
+    $("select#type").change(function(){
+        var type = $('#type').val();
+        window.location.href = site_url+"/view_analytics/{{ID}}?type="+type;
+    });
+
+   $(function () {
+    var ytIsDark = document.documentElement.classList.contains('yt-dark');
+    var ytTextCol = ytIsDark ? '#f1f1f1' : '#0f0f0f';
+    var ytSubCol = ytIsDark ? '#aaaaaa' : '#606060';
+    var ytGridCol = ytIsDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
+    Highcharts.setOptions({
+      colors: ['#2ba640', '#ff4e45', '#3ea6ff', '#f59e0b']
+    });
+    $('#chart-container').highcharts({
+        chart: {
+            type: 'column',
+            backgroundColor: 'transparent',
+            style: { fontFamily: 'Roboto, Arial, sans-serif' }
+        },
+        credits: { enabled: false },
+        title: {
+            text: "<?php echo($pt->chart_title); ?> (UTC)",
+            align: 'left',
+            style: { color: ytTextCol, fontSize: '15px', fontWeight: '600' }
+        },
+        legend: {
+            itemStyle: { color: ytTextCol, fontWeight: '500' },
+            itemHoverStyle: { color: '#3ea6ff' }
+        },
+        xAxis: {
+            lineColor: ytGridCol,
+            tickColor: ytGridCol,
+            labels: { style: { color: ytSubCol } },
+            <?php if ($pt->cat_type == 'today') { ?>
+                categories: [
+                    '00 AM',
+                    '1 AM',
+                    '2 AM',
+                    '3 AM',
+                    '4 AM',
+                    '5 AM',
+                    '6 AM',
+                    '7 AM',
+                    '8 AM',
+                    '9 AM',
+                    '10 AM',
+                    '11 AM',
+                    '12 PM',
+                    '1 PM',
+                    '2 PM',
+                    '3 PM',
+                    '4 PM',
+                    '5 PM',
+                    '6 PM',
+                    '7 PM',
+                    '8 PM',
+                    '9 PM',
+                    '10 PM',
+                    '11 PM'
+                ]
+            <?php }elseif ($pt->cat_type == 'this_week') { ?>
+                categories: [
+                    'Saturday',
+                    'Sunday',
+                    'Monday',
+                    'Tuesday',
+                    'Wednesday',
+                    'Thursday',
+                    'Friday'
+                ]
+            <?php }elseif ($pt->cat_type == 'this_month') { ?>
+                <?php if ($pt->month_days == 31) { ?>
+                    categories: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31]
+                <?php }elseif ($pt->month_days == 30) { ?>
+                    categories: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30]
+                <?php }elseif ($pt->month_days == 29) { ?>
+                    categories: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29]
+                <?php }elseif ($pt->month_days == 28) {  ?>
+                    categories: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28]
+                <?php } ?>
+            <?php }elseif ($pt->cat_type == 'this_year') { ?>
+                categories: [
+                    'Jan',
+                    'Feb',
+                    'Mar',
+                    'Apr',
+                    'May',
+                    'Jun',
+                    'Jul',
+                    'Aug',
+                    'Sep',
+                    'Oct',
+                    'Nov',
+                    'Dec'
+                ]
+            <?php } ?>,
+            crosshair: true
+        },
+        yAxis: {
+            min: 0,
+            gridLineColor: ytGridCol,
+            labels: { style: { color: ytSubCol } },
+            title: {
+                text: "<?php echo $pt->chart_text;?>",
+                style: { color: ytSubCol }
+            }
+        },
+        tooltip: {
+            headerFormat: "<span style='font-size:11px;font-weight:600;color:#fff;'>{point.key}</span><table>",
+            pointFormat: "<tr><td style='color:#ccc;padding:2px 6px 2px 0'>{series.name}: </td>" +
+                "<td style='padding:2px 0;color:#fff;'><b>{point.y}</b></td></tr>",
+            footerFormat: '</table>',
+            shared: true,
+            useHTML: true,
+            backgroundColor: '#212121',
+            borderColor: 'rgba(255,255,255,0.14)',
+            borderRadius: 8
+        },
+        plotOptions: {
+            column: {
+                pointPadding: 0.18,
+                borderWidth: 0,
+                borderRadius: 4
+            }
+        },
+        series: [{
+            name: "{{LANG likes}}",
+            data: [<?php echo $pt->likes_array;?>]
+
+        }, {
+            name: "{{LANG dislikes}}",
+            data: [<?php echo $pt->dislikes_array;?>]
+
+        }, {
+            name: "{{LANG views}}",
+            data: [<?php echo $pt->views_array;?>]
+
+        }, {
+            name: "{{LANG comments}}",
+            data: [<?php echo $pt->comments_array;?>]
+
+        }]
+    });
+});
+</script>

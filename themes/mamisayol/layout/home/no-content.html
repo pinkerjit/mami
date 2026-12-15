@@ -1,0 +1,42 @@
+<div class="pt_sec_nav_cats">
+	<div class="container-fluid">
+		<div class="swiper pt_sec_nav_slide_prnt">
+			<div <?php if ($pt->language_type == 'rtl') { ?>dir="rtl"<?php } ?> class="swiper-wrapper pt_sec_nav_slide">
+				<div class="swiper-slide"><a class="active" href="{{LINK }}" data-load="?link1=home">{{LANG all}}</a></div>
+				<?php foreach($pt->categories as $key => $category) { ?>
+					<div class="swiper-slide"><a class="" href="{{LINK videos/category/<?php echo $key?>}}" data-load="?link1=videos&page=category&id=<?php echo $key?>"><?php echo $category?></a></div>
+				<?php } ?>
+			</div>
+			<button class="swiper-button-next"></button>
+			<button class="swiper-button-prev"></button>
+		</div>
+	</div>
+</div>
+<div class="page-margin">
+	<div class="content">
+		<div class="top-video">
+			<div class="row">
+				<div class="col-md-12 text-center">
+					<div class="empty_state">
+						<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M21 6.5l-4 4V7c0-.55-.45-1-1-1H9.82L21 17.18V6.5zM3.27 2L2 3.27 4.73 6H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.21 0 .39-.08.54-.18L19.73 21 21 19.73 3.27 2z"/></svg>
+						<h3>{{LANG no_videos_found_for_now}}</h3>
+					</div>
+					<?php if (PT_IsAdmin()): ?>
+						<p><a class="btn btn-default" href="{{LINK admin-cp/import-from-youtube}}"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg> {{LANG import}}</a></p>
+					<?php endif; ?>
+				</div>
+				<div class="clear"></div>
+			</div>
+		</div>
+	</div>
+</div>
+<script>
+new Swiper('.pt_sec_nav_slide_prnt', {
+	loop: false,
+	slidesPerView: "auto",
+	navigation: {
+		nextEl: '.swiper-button-next',
+		prevEl: '.swiper-button-prev',
+	},
+});
+</script>

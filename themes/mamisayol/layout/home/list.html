@@ -1,0 +1,53 @@
+<div class="keep-padding" data-id="{{ID}}">
+	<div class="video-list yt-vid-card">
+		<div class="video-list-image">
+			<?php if (!empty($pt->video) && $pt->video->live_time >= (time() - 10)) { ?>
+				<div class="wow_liv_counter"><span>{{LANG live}}</span></div>
+			<?php } ?>
+			<a href="{{URL}}" data-load="{{ajax_url}}">
+				<img src="{{THUMBNAIL}}" alt="{{TITLE}}">
+				<div class="play_hover_btn" onmouseenter="show_gif(this,'{{GIF}}')" onmouseleave="hide_gif(this)">
+					<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="rgba(255, 255, 255, 0.9)" stroke="none"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+				</div>
+				<span class="duration">{{DURATION}}</span>
+			</a>
+			<div class="yt-card-quick-actions">
+				<?php if (IS_LOGGED) { ?>
+				<button type="button" class="yt-qa-btn" onclick="event.preventDefault();event.stopPropagation();PT_AddToList('{{ID}}');" title="{{LANG add_to}}" aria-label="{{LANG add_to}}">
+					<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M11 12H3"/><path d="M16 6H3"/><path d="M16 18H3"/><path d="M18 9v6"/><path d="M21 12h-6"/></svg>
+				</button>
+				<?php } ?>
+				<button type="button" class="yt-qa-btn" onclick="event.preventDefault();event.stopPropagation();ytCopyVideoLink('{{URL}}');" title="Copy link" aria-label="Copy link">
+					<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+				</button>
+			</div>
+		</div>
+		<div class="yt-card-meta">
+			<div class="yt-card-avatar">
+				<a href="{{USER url}}" data-load="?link1=timeline&id={{USER username}}">
+					<img src="{{USER avatar}}" alt="{{USER name}}">
+				</a>
+			</div>
+			<div class="yt-card-text">
+				<div class="video-list-title">
+					<a href="{{URL}}" data-load="{{ajax_url}}"><h4 title="{{TITLE}}" id="short_title{{ID}}">{{TITLE}}</h4></a>
+				</div>
+				<div class="video-list-by">
+					<span><a href="{{USER url}}" data-load="?link1=timeline&id={{USER username}}">{{USER name_v}}</a></span><br/>
+					<span>{{VIEWS}} {{LANG views}}</span> <span class="bold">·</span> <span>{{TIME}}</span>
+				</div>
+			</div>
+			<div class="dropdown yt-card-menu">
+				<button type="button" class="yt-menu-dots dropdown-toggle" data-toggle="dropdown" aria-expanded="false" title="More actions" aria-label="More actions">
+					<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+				</button>
+				<ul class="dropdown-menu dropdown-menu-right">
+					<?php if (IS_LOGGED) { ?>
+					<li><a href="javascript:void(0);" onclick="PT_AddToList('{{ID}}');"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M11 12H3"/><path d="M16 6H3"/><path d="M16 18H3"/><path d="M18 9v6"/><path d="M21 12h-6"/></svg> {{LANG add_to}}</a></li>
+					<?php } ?>
+					<li><a href="javascript:void(0);" onclick="ytCopyVideoLink('{{URL}}');"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> Copy link</a></li>
+				</ul>
+			</div>
+		</div>
+	</div>
+</div>

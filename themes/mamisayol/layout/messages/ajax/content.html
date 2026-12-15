@@ -1,0 +1,235 @@
+<style>
+.fixed-action-btn {display: none;}
+</style>
+
+<div class="yt-msgr-shell <?php echo !empty($_GET['id']) ? 'yt-msgr-has-chat' : ''; ?>">
+    <div class="yt-msgr-left mobilerightpane">
+        {{SIDEBAR}}
+    </div>
+    <div class="yt-msgr-center mobileleftpane">
+        <div class="pt_msg_main yt-msgr-main">
+            <div class="content pt_msg_header yt-msgr-topbar">
+                <div class="yt-msgr-peer">
+                    <button type="button" class="yt-msgr-icon-btn mobilemsgclose" aria-label="Back to chats">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                    </button>
+                    <?php if (!empty($pt->chat_user->name)) { ?>
+                        <a href="<?php echo $pt->chat_user->url; ?>" data-load="?link1=timeline&id=<?php echo $pt->chat_user->username; ?>" class="yt-msgr-peer-avatar">
+                            <img src="<?php echo $pt->chat_user->avatar; ?>" alt="<?php echo $pt->chat_user->name; ?>">
+                            <span class="yt-msgr-status-dot"></span>
+                        </a>
+                        <div class="yt-msgr-peer-meta">
+                            <h3><a href="<?php echo $pt->chat_user->url; ?>" data-load="?link1=timeline&id=<?php echo $pt->chat_user->username; ?>"><?php echo $pt->chat_user->name; ?></a></h3>
+                            <span>Active now</span>
+                        </div>
+                    <?php } else { ?>
+                        <div class="yt-msgr-peer-meta">
+                            <h3><a class="user-link">{{LANG messages}}</a></h3>
+                            <span>Messenger</span>
+                        </div>
+                    <?php } ?>
+                </div>
+                <div class="yt-msgr-topbar-actions">
+                    <?php if (!empty($pt->chat_user->name)) { ?>
+                    <button type="button" class="yt-msgr-icon-btn" id="delete-conversation" onclick="DeleteConversation()" title="{{LANG clear_chat}}" aria-label="{{LANG clear_chat}}">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                    </button>
+                    <button type="button" class="yt-msgr-icon-btn" onclick="ytToggleMsgrInfo()" title="Conversation information" aria-label="Conversation information">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                    </button>
+                    <?php } ?>
+                </div>
+            </div>
+            <button id="load-more-messages" title="Load more messages" aria-label="Load older messages"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></button>
+            <div class="pt_msg_joint yt-msgr-joint">
+                <div class="user-messages user-setting-panel pt_msg_area">
+                    {{HTML}}
+                </div>
+                <div class="user-send-message yt-msgr-composer">
+                    <form action="#" method="POST" id="new-message-form" <?php if (empty($_GET['id'])) { ?> style="visibility: hidden;" <?php } ?>>
+                        <div class="yt-msgr-emoji-pop hidden" id="yt-msgr-emoji-pop">
+                            <button type="button" onclick="ytInsertMsgrEmoji('👍')">👍</button>
+                            <button type="button" onclick="ytInsertMsgrEmoji('❤️')">❤️</button>
+                            <button type="button" onclick="ytInsertMsgrEmoji('😂')">😂</button>
+                            <button type="button" onclick="ytInsertMsgrEmoji('🔥')">🔥</button>
+                            <button type="button" onclick="ytInsertMsgrEmoji('🎉')">🎉</button>
+                            <button type="button" onclick="ytInsertMsgrEmoji('👏')">👏</button>
+                        </div>
+                        <button type="button" class="yt-msgr-icon-btn" onclick="$('#yt-msgr-emoji-pop').toggleClass('hidden');" title="Emoji" aria-label="Insert emoji">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                        </button>
+                        <textarea name="new-message" id="new-message" cols="30" rows="1" placeholder="Aa" aria-label="{{LANG write_message}}"></textarea>
+                        <button type="button" class="yt-msgr-icon-btn yt-msgr-like-quick" onclick="ytSendQuickThumbs()" title="Send thumbs up" aria-label="Send thumbs up">👍</button>
+                        <button type="submit" id="send-button" aria-label="Send message"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+                        <input type="hidden" id="user-id" name="id" value="<?php echo $pt->chat_id; ?>">
+                        <input type="hidden" id="user-avatar" value="<?php echo ($pt->chat_user->avatar) ? $pt->chat_user->avatar : "";?>">
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <?php if (!empty($pt->chat_user->name)) { ?>
+    <aside class="yt-msgr-info-pane" id="yt-msgr-info-pane">
+        <div class="yt-msgr-info-hero">
+            <img src="<?php echo $pt->chat_user->avatar; ?>" alt="<?php echo $pt->chat_user->name; ?>">
+            <h4><?php echo $pt->chat_user->name; ?></h4>
+            <span>Active now</span>
+            <a href="<?php echo $pt->chat_user->url; ?>" data-load="?link1=timeline&id=<?php echo $pt->chat_user->username; ?>" class="yt-studio-action-btn" style="margin-top:10px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"/></svg> View channel
+            </a>
+        </div>
+        <div class="yt-msgr-info-actions">
+            <button type="button" onclick="DeleteConversation()"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg> {{LANG clear_chat}}</button>
+            <button type="button" onclick="MarkAllAsRead(this)"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg> Mark all read</button>
+        </div>
+    </aside>
+    <?php } ?>
+</div>
+<script>
+function ytToggleMsgrInfo() {
+    $('.yt-msgr-shell').toggleClass('yt-msgr-info-closed');
+}
+function ytInsertMsgrEmoji(emoji) {
+    var $ta = $('#new-message');
+    $ta.val(($ta.val() || '') + emoji).focus();
+    $('#yt-msgr-emoji-pop').addClass('hidden');
+}
+function ytSendQuickThumbs() {
+    $('#new-message').val('👍');
+    $('form#new-message-form').submit();
+}
+$('.mobilemsgclose').on('click',function (){
+	$('.yt-msgr-shell').removeClass('yt-msgr-has-chat');
+});
+var messagesInterval = <?php echo (!empty($pt->extra_config->ajax_message_update_interval)) ? $pt->extra_config->ajax_message_update_interval : 3000 ?>;
+
+$(function() {
+    window.UpdateChatU = setTimeout(function () {
+        fetchMessages();
+    }, messagesInterval);
+});
+
+function fetchMessages() {
+    clearTimeout(window.UpdateChatU);
+    $.post('{{LINK aj/messages/fetch}}', {id: $('#user-id').val(), last_id: $('.message:last').attr('data-id')}, function(data, textStatus, xhr) {
+        if (data.status == 200) {
+            if (data.message.length > 0) {
+                $('.messages').append(data.message);
+                 $('.user-messages').scrollTop($('.user-messages')[0].scrollHeight);
+            }
+            if ($('#search-list').val() == 0) {
+                $('.messages-sidebar .list-group').html(data.users);
+            }
+        }
+        window.UpdateChatU = setTimeout(function () {
+            fetchMessages();
+        }, messagesInterval);
+    });
+}
+$(document).on('click', '.messages-sidebar ul li', function(event) {
+    clearTimeout(window.UpdateChatU);
+    /* Act on the event */
+});
+$(document).on('click', '#load-more-messages', function(event) {
+  event.preventDefault();
+  $('#load-more-messages i').removeClass('fa-angle-up');
+  $('#load-more-messages i').addClass('fa-spinner fa-spin');
+  $.post('{{LINK aj/messages/fetch}}', {id: $('#user-id').val(), first_id: $('.message:first').attr('data-id')}, function(data, textStatus, xhr) {
+        $('#load-more-messages i').removeClass('fa-spinner fa-spin');
+        $('#load-more-messages i').addClass('fa-angle-up');
+        if (data.status == 200) {
+            if (data.message.length > 0) {
+                $('.messages').prepend(data.message);
+            } else {
+                $('#load-more-messages').animate({
+                    top: "-50",
+                }, 200, function() {
+                    $('#load-more-messages').hide();
+                    $('#load-more-messages').css('top', '60px');
+                });
+            }
+            $('.user-messages').scrollTop(0);
+        }
+        $('#load-more-messages i').removeClass('fa-spinner fa-spin');
+        $('#load-more-messages i').addClass('fa-angle-up');
+    });
+});
+
+function DeleteConversation() {
+    if (!confirm("{{LANG are_you_sure_you_want_delete_chat}}")) {
+        return false;
+    }
+    $(this).find('i').toggleClass('fa-trash fa-spinner fa-spin');
+    $.post('{{LINK aj/messages/delete_chat}}', {id: $('#user-id').val()}, function(data, textStatus, xhr) {
+        $('#delete-conversation').find('i').removeClass('fa-spinner fa-spin');
+        $('#delete-conversation').find('i').addClass('fa-trash');
+        $('.messages').empty();
+        location.href = "{{CONFIG site_url}}/messages";
+    });
+}
+
+$(function() {
+        
+        $('.user-messages').scrollTop($('.user-messages')[0].scrollHeight);
+        var $id = makeid();
+    	var form = $('form#new-message-form');
+
+        $('#search-list').on('keyup', function(event) {
+            $('#search-icon').toggleClass('fa-search fa-spinner fa-spin');
+            $.post('{{LINK aj/messages/search}}', {keyword: $(this).val()}, function(data, textStatus, xhr) {
+                $('#search-icon').toggleClass('fa-spinner fa-spin fa-search ');
+                if (data.status == 200) {
+                    $('.messages-sidebar .list-group').html(data.users);
+                }
+            });
+        });
+
+    	$('#new-message').on('keyup', function(event) {
+    		if (event.keyCode == 13 && !event.shiftKey) {
+                $id = makeid();
+                if ($(this).val().length > 1) {
+                    form.submit();
+                } else {
+                    $('#new-message').val('');
+                }
+    		}
+    	});
+
+        form.ajaxForm({
+            url: '{{LINK aj/messages/new}}?hash=' + $('.main_session').val(),
+            data: {message_id: $('#message_id').val()},
+            beforeSubmit: function(formData, jqForm, options) {
+                if ($('.messages').length == 0) {
+                    $('.user-messages').html('<div class="messages"></div>');
+                }
+                if ($('#new-message').val().length >= 1) {
+                    $id = makeid();
+                    formData.push({ name: 'message_id', value: $id });
+                    $('.messages').append('<div class="data_message" data-id="' + $id + '"><div class="message to-user pull-right" data-id=""><div class="user-message">' + nl2br(escapeHTML($('#new-message').val())) + '</div><div class="clear"></div></div><div class="clear"></div></div>');
+                    $('#new-message').val('');
+                    $('.user-messages').scrollTop($('.user-messages')[0].scrollHeight);
+                } else {
+                    $('#new-message').val('');
+                } 
+            },
+            success: function(data,rew,rr) {
+                if (data.status == 400) {
+                    $('.data_message[data-id="' + $id + '"]').remove();
+                    swal({
+                       title: '{{LANG error}}',
+                       text: data.message,
+                       type: 'error',
+                       confirmButtonColor: '#3085d6',
+                       cancelButtonColor: '#d33',
+                       confirmButtonText: 'OK',
+                       buttonsStyling: true,
+                       confirmButtonClass: 'btn btn-success',
+                    });
+                }
+                else{
+                    $('.data_message[data-id="' + data.message_id + '"]').html(data.message);
+                }
+            }
+        });
+    });
+</script>

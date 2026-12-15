@@ -1,0 +1,130 @@
+<div class="swiper-slide" data-shorts-url="{{URL}}" video-id="{{ID}}" data-title="{{TITLE}}">
+    <?php if ($pt->converted) { ?>
+		<div class="vid_bg">
+			<img src="{{THUMBNAIL}}">
+			<div></div>
+		</div>
+
+		<div class="videocontainer" id="videocontainer_{{ID}}">
+			<div class="video-staand">
+				<video style="position: relative;" class="rotated <?php if ($pt->config->player_type == 'videojs') { ?>video-js<?php } ?>" loop id="my-video<?php if ($pt->config->player_type == 'fluidPlayer' || $pt->config->player_type == 'plyr') { ?>_<?php echo $pt->get_video->id; ?><?php } ?>" <?php if ($pt->config->player_type == 'videojs') { ?> data-setup=''  <?php } ?> controls <?php if (empty($pt->ad_image)) { ?>  <?php } ?> poster="{{THUMBNAIL}}" <?php if ($pt->is_first_video) { ?>muted<?php } ?> playsinline>
+					<?php if (!empty($pt->video_4096)) { ?>
+						<source src="{{VIDEO_LOCATION_4096}}" type="{{VIDEO_TYPE}}" data-quality="4K" title='4K' label='4K' res='4096' size='4096'>
+					<?php } ?>
+					<?php if (!empty($pt->video_2048)) { ?>
+						<source src="{{VIDEO_LOCATION_2048}}" type="{{VIDEO_TYPE}}" data-quality="2K" title='2K' label='2K' res='2048' size='2048'>
+					<?php } ?>
+					<?php if (!empty($pt->video_1080)) { ?>
+						<source src="{{VIDEO_LOCATION_1080}}" type="{{VIDEO_TYPE}}" data-quality="1080p" title='1080p' label='1080p' res='1080' size='1080'>
+					<?php } ?>
+					<?php if (!empty($pt->video_720)) { ?>
+						<source src="{{VIDEO_LOCATION_720}}" type="{{VIDEO_TYPE}}" data-quality="720p" title='720p' label='720p' res='720' size='720'>
+					<?php } ?>
+					<?php if (!empty($pt->video_480)) { ?>
+						<source src="{{VIDEO_LOCATION_480}}" type="{{VIDEO_TYPE}}" data-quality="480p" title='480p' label='480p' res='480' size='480'>
+					<?php } ?>
+					<?php if (!empty($pt->video_360)) { ?>
+						<source src="{{VIDEO_LOCATION_360}}" type="{{VIDEO_TYPE}}" data-quality="360p" title='360p' label='360p' res='360' size='360'>
+					<?php } ?>
+					<?php if (!empty($pt->video_240)) { ?>
+						<source src="{{VIDEO_LOCATION_240}}" type="{{VIDEO_TYPE}}" data-quality="240p" title='240p' label='240p' res='240' size='240'>
+					<?php } ?>
+					<?php if (!empty($pt->get_video->youtube) || (!empty($pt->get_video->video_location) && empty($pt->video_240))) { ?>
+						<source src="{{VIDEO_LOCATION}}" type="{{VIDEO_TYPE}}" data-quality="HD" title='HD' label='HD' res='<?php echo(!empty($pt->video_res) ? $pt->video_res : '360') ?>'>
+					<?php } ?>
+					Your browser does not support HTML5 video.
+				</video>
+			</div>
+			<div class="shorts_events">
+				<div class="yt-shorts-meta">
+					<a class="yt-shorts-author" href="{{USER url}}" data-load="?link1=timeline&id=<?php echo($pt->get_video->owner->username) ?>">
+						<img src="<?php echo($pt->get_video->owner->avatar) ?>" alt="<?php echo($pt->get_video->owner->name) ?>">
+						<span>@<?php echo($pt->get_video->owner->username) ?></span>
+					</a>
+					<p><?php echo $pt->get_video->markup_description ?></p>
+				</div>
+				<div>
+					<?php if ($pt->get_video->is_owner == true) { ?>
+						<div class="pointer" title="{{LANG edit_video}}">
+							<a href="{{LINK edit-video/{{ID}}}}" data-load="?link1=edit-video&id=category&id={{ID}}">
+								<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="#fff" d="M20.71,7.04C21.1,6.65 21.1,6 20.71,5.63L18.37,3.29C18,2.9 17.35,2.9 16.96,3.29L15.12,5.12L18.87,8.87M3,17.25V21H6.75L17.81,9.93L14.06,6.18L3,17.25Z" /></svg>
+							</a>
+						</div>
+					<?php } ?>
+					<div class="user_avatar">
+						<a href="{{USER url}}" data-load="?link1=timeline&id=<?php echo($pt->get_video->owner->username) ?>"><img src="<?php echo($pt->get_video->owner->avatar) ?>" alt="<?php echo($pt->get_video->owner->name) ?>"></a>
+					</div>
+					<div class="like-btn-{{ID}} {{LIKE_ACTIVE_CLASS}} pointer" onclick="<?php echo(IS_LOGGED ? "ShortLikeSystem('{{ID}}', 'like', this)" : 'location.href = \''.PT_Link('login').'\'') ?>" data-likes="{{RAEL_LIKES}}" {{ISLIKED}} title="{{LANG likes}}">
+						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>
+						<p class="short_likes">{{LIKES}}</p>
+					</div>
+					<div class="dislike-btn-{{ID}} {{DIS_ACTIVE_CLASS}} pointer" onclick="<?php echo(IS_LOGGED ? "ShortLikeSystem('{{ID}}', 'dislike', this)" : 'location.href = \''.PT_Link('login').'\'') ?>" data-likes="{{RAEL_DISLIKES}}" {{ISDISLIKED}} title="{{LANG dislikes}}">
+						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
+						<p class="short_dislikes">{{DISLIKES}}</p>
+					</div>
+					<div class="pointer" onclick="<?php echo(IS_LOGGED ? "OpenCommentsModal('{{ID}}')" : 'location.href = \''.PT_Link('login').'\'') ?>" title="{{LANG comments}}">
+						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1z"/></svg>
+						<p>{{COUNT_COMMENTS}}</p>
+					</div>
+					<div class="pointer" onclick="ytCopyVideoLink('{{URL}}')" title="{{LANG share}}">
+						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M15 5.63L20.66 12 15 18.37V14h-1c-3.96 0-7.14 1-9.75 3.09 1.84-4.07 5.11-6.4 9.89-7.1l.86-.13V5.63M14 3v6C6.22 10.13 3.11 15.33 2 21c2.78-3.97 6.44-6 12-6v6l8-9-8-9z"/></svg>
+						<p>{{LANG share}}</p>
+					</div>
+					<div title="{{LANG views}}">
+						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+						<p id="video-views-count-{{ID}}">{{VIEWS}}</p>
+					</div>
+					<div class="pointer" title="Open video">
+						<a href="{{URL}}" data-load="?link1=watch&id={{VIDEO_ID_}}">
+							<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+						</a>
+					</div>
+				</div>
+			</div>
+			<script type="text/javascript">
+				$('#videocontainer_{{ID}} video').mediaelementplayer({
+					pluginPath: 'https://cdnjs.com/libraries/mediaelement-plugins/',
+					shimScriptAccess: 'always',
+					autoplay: true,
+					features: ['volume'],
+					jumpForwardInterval: 20,
+					success: function (media) {
+						media.addEventListener('ended', function (e) {}, false);
+						media.addEventListener('playing', function (e) {});
+					},
+				});
+			</script>
+		</div>
+	<?php }else{ ?>
+		<div class="player-video">
+			<div class="video-processing">
+			   <img src="{{THUMBNAIL}}" alt="" style="width: 100%;">
+			   <div>
+				  <h5>
+						<p>
+						   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="feather feather-loader spin spin-svg">
+							  <path d="M12,4V2A10,10 0 0,0 2,12H4A8,8 0 0,1 12,4Z" />
+						   </svg>
+						</p>
+						<?php if (IS_LOGGED && $pt->get_video->user_id == $pt->user->id): ?>
+						{{LANG ur_video_porcessing}}
+						<?php else: ?>
+						{{LANG this_video_porcessing}}
+						<?php endif; ?>
+				  </h5>
+			   </div>
+			</div>
+		</div>
+		<script type="text/javascript">
+			<?php if ($pt->converted !== true): ?>
+			setInterval(function () {
+			  $.get('{{LINK aj/check-video-status}}', {id: "{{ID}}"}, function(data) {
+				if (data.status == 200) {
+				  location.href = "{{URL}}";
+				}
+			  });
+			}, 5000);
+			<?php endif; ?>
+		</script>
+	<?php } ?>
+</div>

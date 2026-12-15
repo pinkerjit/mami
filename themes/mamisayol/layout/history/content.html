@@ -1,0 +1,26 @@
+<div class="pt_page_headr">
+	<h4 class="page_head"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg> {{LANG history}}</h4>
+	<div class="yt-history-search">
+		<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+		<input type="search" id="yt-history-filter" placeholder="Search watch history" aria-label="Search watch history" oninput="ytFilterHistory(this.value)">
+	</div>
+</div>
+
+<div class="subscriptions-list">
+	<div class="author-list row pt_history" id="yt-history-grid">
+		{{HISTORY_LIST}}
+	</div>
+	<?php if (count($pt->videos) > 5) { ?>
+		<div class="watch-video-show-more desc load-more mb-15" data-type="history">{{LANG show_more}}</div>
+	<?php } ?>
+</div>
+<script>
+function ytFilterHistory(q) {
+	var term = $.trim(q || '').toLowerCase();
+	$('#yt-history-grid > div').each(function() {
+		var txt = ($(this).text() || '').toLowerCase();
+		$(this).toggle(!term || txt.indexOf(term) !== -1);
+	});
+}
+</script>
+<div class="clear"></div>

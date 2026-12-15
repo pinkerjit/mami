@@ -1,0 +1,110 @@
+<div class="row yt-studio-wrap">
+	<div class="col-md-3">
+		<div class="settings-sidebar">
+			<ul class="list-group">
+				<li class="list-group-item">
+					<a href="{{LINK dashboard}}" data-load="?link1=dashboard"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg> {{LANG dashboard}}</a>
+				</li>
+				<li class="list-group-item">
+					<a href="{{LINK video_studio}}" data-load="?link1=video_studio"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M18 4H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H6V6h12v12zM10 8v8l6-4-6-4z"/></svg> {{LANG videos}}</a>
+				</li>
+				<li class="list-group-item active">
+					<a href="{{LINK comments}}" data-load="?link1=comments"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12zM7 9h10v2H7V9zm0-3h10v2H7V6z"/></svg> {{LANG comments}}</a>
+				</li>
+				<?php if ($pt->config->usr_v_mon == 'on' || $pt->config->sell_videos_system == 'on' || $pt->config->payed_subscribers == 'on') { ?>
+					<li class="list-group-item">
+						<a href="{{LINK transactions}}" data-load="?link1=transactions"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg> {{LANG earnings}}</a>
+					</li>
+				<?php } ?>
+                <?php if ($pt->config->movies_videos == 'on' && PT_IsAdmin()) { ?>
+					<li class="list-group-item <?php if (!empty($_GET['videos_type']) && $_GET['videos_type'] == 'movies') { echo 'active'; } ?> ">
+						<a href="{{LINK video_studio?videos_type=movies}}" data-load="?link1=video_studio&videos_type=movies"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M18 3v2h-2V3H8v2H6V3H4v18h2v-2h2v2h8v-2h2v2h2V3h-2zM8 17H6v-2h2v2zm0-4H6v-2h2v2zm0-4H6V7h2v2zm10 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V7h2v2z"/></svg> {{LANG movies}}</a>
+					</li>
+                <?php } ?>
+			</ul>
+		</div>
+	</div>
+	<div class="col-md-9">
+		<div class="user-setting-panel pt_shadow">
+			<div class="yp_sett_header">
+				<h4><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12zM7 9h10v2H7V9zm0-3h10v2H7V6z"/></svg> {{LANG comments}}</h4>
+			</div>
+			<div class="mb_50">
+				<div class="row pt_vid_stud_row">
+					<div class="col-md-4 col-sm-6">
+						<div class="vid_analts_stat yt-studio-stat-card">
+							<div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/></svg> <h2>{{LANG total_comments_today}}</h2></div>
+							<p>{{TOTAL_COMMENTS_TODAY}}</p>
+						</div>
+					</div>
+					<div class="col-md-4 col-sm-6">
+						<div class="vid_analts_stat yt-studio-stat-card">
+							<div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/></svg> <h2>{{LANG total_comments_month}}</h2></div>
+							<p>{{TOTAL_COMMENTS_MONTH}}</p>
+						</div>
+					</div>
+					<div class="col-md-4 col-sm-6">
+						<div class="vid_analts_stat yt-studio-stat-card">
+							<div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/></svg> <h2>{{LANG total_comments_year}}</h2></div>
+							<p>{{TOTAL_COMMENTS_YEAR}}</p>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="vid_stud_divider">{{LANG latest_comments}}</div>
+			<div class="form-group" id="comments_container">
+				{{COMMENTS}}
+				<div class="clear"></div>
+			</div>
+			<div class="clear"></div>
+			<?php if ($pt->comments_count > 1) { ?>
+				<br><div class="watch-video-show-more desc load-more" data-type="video_comment">{{LANG show_more}}</div>
+			<?php } ?>
+		</div>
+	</div>
+</div>
+<br>
+
+<!-- Modal -->
+<div class="modal fade matdialog" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">{{LANG edit_comment}}</h5>
+      </div>
+      <div class="modal-body">
+        <textarea id="text_modal" class="form-control"></textarea>
+      </div>
+      <div class="modal-footer">
+      	<input type="hidden" id="c_id_">
+        <button type="button" class="matbtn btn btn-default" data-dismiss="modal">{{LANG close}}</button>
+        <button type="button" class="matbtn btn btn-primary" onclick="update_comment()">{{LANG save}}</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+	function edit_comment(id) {
+		$.post('{{LINK aj/comments/get_comment}}', {id: id}, function(data, textStatus, xhr) {
+			if (data.status == 200) {
+				$('#c_id_').val(id);
+				$('#text_modal').val(data.text);
+				$('#exampleModal').modal();
+			}
+		});
+	}
+
+	function update_comment() {
+		var id = $('#c_id_').val();
+		var text = $('#text_modal').val();
+		if (id) {
+			$.post('{{LINK aj/comments/update_comment}}', {id: id,text:text}, function(data, textStatus, xhr) {
+				if (data.status == 200) {
+					$('#comment-text-'+id).html(data.text);
+				}
+				$('#exampleModal').modal('hide');
+			});
+		}
+	}
+</script>

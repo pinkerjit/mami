@@ -1,0 +1,46 @@
+<li class="dropdown hide-from-mobile profile-nav">
+	<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false" title="{{LANG settings}}">
+		<svg width="21" height="21" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 7C13.1 7 14 6.1 14 5C14 3.9 13.1 3 12 3C10.9 3 10 3.9 10 5C10 6.1 10.9 7 12 7ZM12 10C10.9 10 10 10.9 10 12C10 13.1 10.9 14 12 14C13.1 14 14 13.1 14 12C14 10.9 13.1 10 12 10ZM10 19C10 17.9 10.9 17 12 17C13.1 17 14 17.9 14 19C14 20.1 13.1 21 12 21C10.9 21 10 20.1 10 19Z" fill="currentColor"/></svg>
+	</a>
+	<ul class="dropdown-menu dropdown-menu-right ani_log_menu" role="menu">
+		<?php 
+			if ((!empty($pt->page) && $pt->page != 'watch' && $pt->page != 'movies') || (!empty($pt->page) && $pt->page == 'watch' && !empty($pt->get_video) && !$pt->get_video->is_movie)) { ?>
+			<?php if ($pt->config->night_mode == 'both' || $pt->config->night_mode == 'night_default'): ?>
+				<li>
+					<div class="toggle-mode hidden">
+						<label class="switch">
+							<input type="checkbox" {{MODE}} id="toggle-mode">
+							<span class="slider">{{LANG mode}}</span>
+						</label>
+					</div>
+					<div class="yt-theme-mode-row" onclick="event.stopPropagation();">
+						<span class="yt-theme-mode-label">Appearance</span>
+						<div class="yt-theme-mode-group" role="group" aria-label="Theme Appearance">
+							<button type="button" class="yt-theme-mode-btn" data-theme-pref="light" onclick="ytSetThemeMode('light')">Light</button>
+							<button type="button" class="yt-theme-mode-btn" data-theme-pref="dark" onclick="ytSetThemeMode('dark')">Dark</button>
+							<button type="button" class="yt-theme-mode-btn" data-theme-pref="system" onclick="ytSetThemeMode('system')">Auto</button>
+							<button type="button" class="yt-theme-mode-btn" data-theme-pref="clay" onclick="ytSetThemeMode('clay')">Clay</button>
+						</div>
+					</div>
+				</li>
+				<li class="divider"></li>
+			<?php endif; ?>
+		<?php } ?>
+		<li>
+			<button type="button" id="yt-switch-mobile-btn" class="yt-switch-mobile-btn" onclick="ytToggleMobileMode()">
+				<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M16 1H8C6.34 1 5 2.34 5 4v16c0 1.66 1.34 3 3 3h8c1.66 0 3-1.34 3-3V4c0-1.66-1.34-3-3-3zm1 17H7V5h10v13zm-5 3c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z"/></svg>
+				<span class="yt-switch-mobile-label"><?php echo (!empty($_COOKIE['yt_view_mode']) && $_COOKIE['yt_view_mode'] == 'mobile') ? 'Switch to Desktop' : 'Switch to Mobile'; ?></span>
+			</button>
+		</li>
+		<li class="divider"></li>
+		<li><a href="{{LINK login}}" data-toggle="modal" data-target="#loginbox"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg> {{LANG login}}</a></li>
+		<?php if ($pt->config->user_registration == 'on') { ?>
+			<li><a href="{{LINK register}}" data-toggle="modal" data-target="#registerbox"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg> {{LANG register}}</a></li>
+		<?php } ?>
+	</ul>
+</li>
+<li class="hide-from-mobile">
+	<a href="{{LINK login}}" data-toggle="modal" data-target="#loginbox" class="yt-signin-pill">
+		<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12ZM11.3333 12C9.49238 12 8 13.4924 8 15.3333C8 16.2538 8.74619 17 9.66667 17H14.3333C15.2538 17 16 16.2538 16 15.3333C16 13.4924 14.5076 12 12.6667 12H11.3333ZM12 10C13.1046 10 14 9.10457 14 8C14 6.89543 13.1046 6 12 6C10.8954 6 10 6.89543 10 8C10 9.10457 10.8954 10 12 10Z" fill="currentColor"/></svg> {{LANG login}}
+	</a>
+</li>

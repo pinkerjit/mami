@@ -1,0 +1,41 @@
+<div class="popular_channels_prnt">
+	<div class="popular_channels">
+		<h2><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-4px;margin-right:8px;color:var(--yt-brand)"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>{{LANG popular_channels}}</h2>
+		<div class="vid_pop_chnl_filtr">
+			<span>{{LANG filter_by}}</span>
+			<select name="type" class="form-group form-control" id="sort_channels_by">
+				<option value="views" <?php echo ($pt->type == 'views') ? 'selected': '';?>>{{LANG views}}</option>
+				<option value="subscribers" <?php echo ($pt->type == 'subscribers') ? 'selected': '';?>>{{LANG subscribers}}</option>
+				<option value="most_active" <?php echo ($pt->type == 'most_active') ? 'selected': '';?>>{{LANG most_active}}</option>
+			</select>
+			<select id="sort_channels_type" name="type" class="form-group form-control">
+				<option value="today" <?php echo ($pt->cat_type == 'today') ? 'selected': '';?>>{{LANG today}}</option>
+				<option value="this_week" <?php echo ($pt->cat_type == 'this_week') ? 'selected': '';?>>{{LANG this_week}}</option>
+				<option value="this_month" <?php echo ($pt->cat_type == 'this_month') ? 'selected': '';?>>{{LANG this_month}}</option>
+				<option value="this_year" <?php echo ($pt->cat_type == 'this_year') ? 'selected': '';?>>{{LANG this_year}}</option>
+				<option value="all_time" <?php echo ($pt->cat_type == 'all_time') ? 'selected': '';?>>{{LANG all_time}}</option>
+			</select>
+			<button id="submit" name="submit" class="btn btn-main">{{LANG submit}}</button>
+	   </div>
+	</div>
+		
+	<div class="row author-list popular_channels_list">
+		{{CHANNELS}}
+	</div>
+</div>
+
+<div class="clear"></div>
+<?php if ($pt->channels_count > 1) { ?>
+	<div class="watch-video-show-more desc load-more" data-type="popular_channels" data-sort-by="<?php echo ($pt->type);?>" <?php if (!empty($pt->cat_type)) { ?> data-sort-type="<?php echo ($pt->cat_type);?>"<?php } ?>>{{LANG show_more}}</div>
+<?php } ?>
+
+<div class="clear"></div>
+
+<script type="text/javascript">
+	$('#submit').on('click', function(event) {
+		var sort_by = $('#sort_channels_by').val();
+		var sort_type = $('#sort_channels_type').val();
+		$('#link_redirect_to_page').attr('data-load', '?link1=popular_channels&type='+sort_by+'&sort_type='+sort_type);
+		$('#link_redirect_to_page').click();
+	});
+</script>

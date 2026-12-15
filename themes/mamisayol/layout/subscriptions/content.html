@@ -1,0 +1,26 @@
+<div class="pt_page_headr">
+	<h4 class="page_head"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="15" x="2" y="7" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></svg> {{LANG subscriptions}}</h4>
+	<div class="yt-search-tabs" style="padding:0;" role="tablist" aria-label="Subscriptions filter">
+		<button type="button" class="yt-search-tab active" onclick="ytFilterSubs('all', this)">{{LANG all}}</button>
+		<button type="button" class="yt-search-tab" onclick="ytFilterSubs('videos', this)">{{LANG videos}}</button>
+		<a href="{{LINK popular_channels}}" data-load="?link1=popular_channels" class="yt-search-tab" style="text-decoration:none;">{{LANG popular_channels}}</a>
+	</div>
+</div>
+
+<div class="subscriptions-list">
+	<div class="author-list row pt_history pt_subscription" id="yt-subs-grid">
+		{{SUBSCRIPTION_LIST}}
+	</div>
+
+	<?php if (is_array($pt->videos)) { if (count($pt->videos) > 5) { ?>
+		<div class="watch-video-show-more desc load-more" data-type="subscriptions">{{LANG show_more}}</div>
+	<?php }}?>
+</div>
+<script>
+function ytFilterSubs(mode, btn) {
+	$(btn).siblings().removeClass('active');
+	$(btn).addClass('active');
+	$('#yt-subs-grid > div').show();
+}
+</script>
+<div class="clear"></div>

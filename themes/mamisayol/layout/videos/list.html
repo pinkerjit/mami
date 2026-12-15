@@ -1,0 +1,68 @@
+<div class="<?php if (!empty($pt->video) && $pt->video->is_short == 1) { ?>col-md-2 col-sm-4<?php } else { ?>col-md-3 col-sm-6<?php } ?> no-padding-right-at-all no-padding-mobile-left">
+	<div class="video-latest-list video-wrapper yt-vid-card <?php if (!empty($pt->video) && $pt->video->is_short == 1) { ?>short<?php } ?>" data-id="{{ID}}" data-views="{{VIEWS}}">
+		<div class="video-thumb">
+			<?php if (!empty($pt->video) && $pt->video->live_time >= (time() - 10)) { ?>
+				<div class="wow_liv_counter"><span>{{LANG live}}</span></div>
+			<?php } ?>
+			<a href="{{URL}}" data-load="{{ajax_url}}">
+				<img src="{{THUMBNAIL}}" alt="{{TITLE}}">
+				<div class="play_hover_btn" onmouseenter="show_gif(this,'{{GIF}}')" onmouseleave="hide_gif(this)">
+					<svg xmlns="http://www.w3.org/2000/svg" class="feather" width="24" height="24" viewBox="0 0 24 24" fill="rgba(255, 255, 255, 0.8)"><path d="M8,5.14V19.14L19,12.14L8,5.14Z"></path></svg>
+				</div>
+				<div class="video-duration">{{DURATION}}</div>
+				<?php if (!empty($pt->video) && $pt->video->is_stock == 1 && $pt->video->sell_video > 0) { ?>
+					<div class="shorts_badge">
+						{{CURRENCY}}{{PRICE}}
+					</div>
+				<?php } ?>
+				<?php if (!empty($pt->video) && $pt->video->is_short == 1) { ?>
+					<div class="shorts_badge">
+						<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.77 10.32c-.77-.32-1.2-.5-1.2-.5L18 9.06c1.84-.96 2.53-3.23 1.56-5.06s-3.24-2.53-5.07-1.56L6 6.94c-1.29.68-2.07 2.04-2 3.49.07 1.42.93 2.67 2.22 3.25.03.01 1.2.5 1.2.5L6 14.93c-1.83.97-2.53 3.24-1.56 5.07.97 1.83 3.24 2.53 5.07 1.56l8.5-4.5c1.29-.68 2.06-2.04 1.99-3.49-.07-1.42-.94-2.68-2.23-3.25zm-.23 5.86l-8.5 4.5c-1.34.71-3.01.2-3.72-1.14-.71-1.34-.2-3.01 1.14-3.72l2.04-1.08v-1.21l-.69-.28-1.11-.46c-.99-.41-1.65-1.35-1.7-2.41-.05-1.06.52-2.06 1.46-2.56l8.5-4.5c1.34-.71 3.01-.2 3.72 1.14.71 1.34.2 3.01-1.14 3.72L15.5 9.26v1.21l1.8.74c.99.41 1.65 1.35 1.7 2.41.05 1.06-.52 2.06-1.46 2.56zM10 15l5-3-5-3v6z"/></svg>
+					</div>
+				<?php } ?>
+			</a>
+			<div class="yt-card-quick-actions">
+				<?php if (IS_LOGGED) { ?>
+				<button type="button" class="yt-qa-btn" onclick="event.preventDefault();event.stopPropagation();PT_AddToList('{{ID}}');" title="{{LANG add_to}}">
+					<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22,13h-4v4h-2v-4h-4v-2h4V7h2v4h4V13z M14,7H2v1h12V7z M2,12h8v-1H2V12z M2,16h8v-1H2V16z"/></svg>
+				</button>
+				<?php } ?>
+				<button type="button" class="yt-qa-btn" onclick="event.preventDefault();event.stopPropagation();ytCopyVideoLink('{{URL}}');" title="Copy link">
+					<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg>
+				</button>
+			</div>
+		</div>
+		<div class="yt-card-meta">
+			<?php if (empty($pt->video) || $pt->video->is_short != 1) { ?>
+			<div class="yt-card-avatar">
+				<a href="{{USER url}}" data-load="?link1=timeline&id={{USER username}}">
+					<img src="{{USER avatar}}" alt="{{USER name}}">
+				</a>
+			</div>
+			<?php } ?>
+			<div class="yt-card-text">
+				<div class="video-title">
+					<a href="{{URL}}" data-load="{{ajax_url}}"><h4 title="{{TITLE}}">{{TITLE}}</h4></a>
+				</div>
+				<div class="video-info">
+					<div>
+						<a href="{{USER url}}" data-load="?link1=timeline&id={{USER username}}">{{USER name_v}}</a><br/>
+						<span>{{VIEWS_NUM}} {{LANG views}}</span> <span class="bold">·</span> <span>{{TIME}}</span>
+					</div>
+					<p class="descc">{{DESC}}</p>
+				</div>
+			</div>
+			<div class="dropdown yt-card-menu">
+				<button type="button" class="yt-menu-dots dropdown-toggle" data-toggle="dropdown" aria-expanded="false" title="More actions">
+					<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 16.5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5-1.5-.67-1.5-1.5.67-1.5 1.5-1.5zM10.5 12c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5-.67-1.5-1.5-1.5-1.5.67-1.5 1.5zm0-6c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5-.67-1.5-1.5-1.5-1.5.67-1.5 1.5z"/></svg>
+				</button>
+				<ul class="dropdown-menu dropdown-menu-right">
+					<?php if (IS_LOGGED) { ?>
+					<li><a href="javascript:void(0);" onclick="PT_AddToList('{{ID}}');"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22,13h-4v4h-2v-4h-4v-2h4V7h2v4h4V13z M14,7H2v1h12V7z M2,12h8v-1H2V12z M2,16h8v-1H2V16z"/></svg> {{LANG add_to}}</a></li>
+					<?php } ?>
+					<li><a href="javascript:void(0);" onclick="ytCopyVideoLink('{{URL}}');"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg> Copy link</a></li>
+				</ul>
+			</div>
+		</div>
+	</div>
+</div>
